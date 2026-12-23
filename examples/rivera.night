@@ -1,0 +1,47 @@
+plan "Maya's two homes"
+
+homes Ana, Ben
+child Maya born 2019-03-14
+from 2027-01-04 until Maya is 18
+exchange at 18:00
+usually Ana
+
+rule Weekends
+  with Ben
+  every 2 weeks from Friday to Sunday
+  counting from 2027-01-08
+
+rule Wednesday dinner
+  with Ben
+  every week from Wednesday 16:00 to Wednesday 20:00
+
+rule Thanksgiving
+  with Ana in even years, Ben in odd years
+  every year from Wednesday before Thanksgiving 16:00 to Friday after Thanksgiving
+
+rule Christmas
+  with Ana in even years, Ben in odd years
+  every year from Dec 23 to Dec 26
+
+rule New Year
+  with Ben in odd years, Ana in even years
+  every year from New Year's Day - 1 day 16:00 to New Year's Day + 1 day 20:00
+
+rule July
+  with Ben then Ana in even years, Ana then Ben in odd years
+  every year from Jul 1 16:00 to Jul 31 20:00
+
+rule Mother's Day
+  with Ana
+  every year from Mother's Day 09:00 to Mother's Day
+
+rule Father's Day
+  with Ben
+  every year from Father's Day 09:00 to Father's Day
+
+group Holidays is Thanksgiving, Christmas, New Year, July, Mother's Day, Father's Day
+Holidays beat Weekends, Wednesday dinner
+
+expect Christmas Day alternates
+expect Ana has Mother's Day every year
+expect at most 16 nights in a row away from Ana

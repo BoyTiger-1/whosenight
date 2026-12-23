@@ -1,0 +1,62 @@
+plan "Nebraska District 3, Appendix Form 3"
+
+# A published holiday schedule, written as rules.
+# Source: Nebraska Judicial Branch, District Court rules, District 3, Appendix Form 3.
+# Ben is the noncustodial parent and the father. Ana is the custodial parent and the mother.
+# The form leaves the ordinary schedule open. This one uses every other weekend.
+# School days off are guesses. Put your own school's dates there.
+homes Ana, Ben
+child Riley born 2019-05-09
+from 2027-01-01 until Riley is 18
+exchange at 18:00
+usually Ana
+
+rule Weekends
+  with Ben
+  every 2 weeks from Friday to Sunday
+  counting from 2027-01-08
+
+rule Easter break
+  with Ben in odd years
+  every year from Thursday before Easter 18:00 to Easter 19:00
+
+rule Thanksgiving
+  with Ben in odd years
+  every year from Wednesday before Thanksgiving 18:00 to Sunday after Thanksgiving 19:00
+
+rule Christmas
+  with Ben in even years
+  every year from Friday before Dec 23 18:00 to Dec 27 12:00
+
+# "New Year's Day: this holiday period shall commence at noon on December 27."
+# Read here by the year of December 27.
+rule New Year
+  with Ben in odd years
+  every year from Dec 27 12:00 to Jan 3 19:00
+
+rule Independence Day
+  with Ben in odd years
+  every year from Jul 4 09:00 to Jul 5 09:00
+
+rule Memorial Day weekend
+  with Ben in even years
+  every year from Friday before Memorial Day 18:00 to Memorial Day 19:00
+
+rule Labor Day weekend
+  with Ben in even years
+  every year from Friday before Labor Day 18:00 to Labor Day 19:00
+
+rule Child's birthday
+  with Ben in odd years
+  every year from Riley's birthday 17:00 to Riley's birthday 20:00
+
+rule Mother's Day
+  with Ana
+  every year from Mother's Day 09:00 to Mother's Day 19:00
+
+rule Father's Day
+  with Ben
+  every year from Father's Day 09:00 to Father's Day 19:00
+
+group Holidays is Easter break, Thanksgiving, Christmas, New Year, Independence Day, Memorial Day weekend, Labor Day weekend, Child's birthday, Mother's Day, Father's Day
+Holidays beat Weekends

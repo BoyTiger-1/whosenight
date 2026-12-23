@@ -1,0 +1,29 @@
+plan "School year and summer"
+
+homes Jordan, Alex
+child Mika born 2019-11-30
+from 2027-01-01 until Mika is 18
+exchange at 18:00
+usually Jordan
+
+season Summer from Jun 20 to Aug 25
+
+rule Term weekends
+  with Alex
+  every month from 1st, 3rd, 5th Friday to Sunday
+  outside Summer
+
+rule Summer weeks
+  rotate Alex 14, Jordan 14
+  counting from 2027-06-20
+  during Summer
+
+rule Back to school
+  with Jordan
+  every year from Aug 18 to Aug 25
+  because Mika sleeps badly before a new year
+
+Back to school, Term weekends beat Summer weeks
+
+expect Alex has at least 18% of nights each year
+expect at most 3 handovers each week

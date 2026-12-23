@@ -1,0 +1,40 @@
+plan "Eid, Diwali and school"
+
+homes Amira, Dev
+child Zara born 2018-04-09
+child Kabir born 2020-12-01
+from 2027-01-04 until 2030-01-04
+exchange at 18:00
+
+# These dates move and some depend on sighting the moon.
+# The language does not guess them. Check each one with your family.
+dates Eid al-Fitr
+  2027-03-09 to 2027-03-11
+  2028-02-26 to 2028-02-28
+  2029-02-14 to 2029-02-16
+
+dates Diwali
+  2027-10-28 to 2027-10-30
+  2028-10-16 to 2028-10-18
+  2029-11-04 to 2029-11-06
+
+rule Week about
+  rotate Amira 7, Dev 7
+  counting from 2027-01-04
+
+rule Eid
+  with Amira
+  every Eid al-Fitr
+
+rule Diwali with Dev
+  with Dev
+  every Diwali
+
+rule Kabir's football
+  with Dev
+  every week from Tuesday 16:00 to Wednesday 08:00
+  for Kabir
+
+Eid, Diwali with Dev beat Kabir's football beats Week about
+
+expect Zara is with Amira on 2028-02-27

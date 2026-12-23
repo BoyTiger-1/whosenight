@@ -1,0 +1,41 @@
+plan "2-2-3 with school breaks"
+
+homes Dana, Chris
+child Noor born 2020-06-02
+child Theo born 2022-10-17
+from 2027-01-04 until Theo is 18
+exchange at 18:00
+
+rule 2-2-3
+  rotate Dana 2, Chris 2, Dana 3, Chris 2, Dana 2, Chris 3
+  counting from 2027-01-04
+
+rule Thanksgiving
+  with Dana in even years, Chris in odd years
+  every year from Wednesday before Thanksgiving to Sunday after Thanksgiving
+
+rule Winter break
+  with Dana then Chris in even years, Chris then Dana in odd years
+  every year from Dec 20 to Jan 3
+  because each home gets one of the two big days
+
+rule Birthday dinner
+  with the other home
+  every year from Noor's birthday 18:00 to Noor's birthday 19:30
+  outside Summer trip
+
+# One week abroad with cousins. Add the next trip when it is booked.
+dates Summer trip
+  2027-07-18 to 2027-07-25
+
+rule Cousins
+  with Chris
+  every Summer trip
+  because the tickets are booked
+
+Birthday dinner, Cousins beat 2-2-3
+Thanksgiving, Winter break beat 2-2-3
+
+expect at most 10 nights in a row away from Dana
+expect at most 10 nights in a row away from Chris
+expect children together

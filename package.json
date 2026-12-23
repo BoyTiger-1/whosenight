@@ -1,0 +1,15 @@
+{
+  "name": "whosenight",
+  "version": "1.0.0",
+  "description": "A small language for shared custody schedules. The compiler checks that every night has exactly one home.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "bin": { "whosenight": "bin/whosenight.js" },
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "fuzz": "node tests/fuzz.js"
+  },
+  "engines": { "node": ">=20" }
+}

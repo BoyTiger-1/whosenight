@@ -1,0 +1,60 @@
+plan "Texas standard possession order"
+
+# Texas Family Code 153.312 and 153.314, for parents who live 100 miles or less apart,
+# as printed in a copy published by Tom Green County (amendments through 2009).
+# Check the current statute before relying on any of this.
+# Ana is the managing conservator and the mother. Ben is the possessory conservator and the father.
+# School days are guesses. The summer weekend swaps that need written notice are left out.
+homes Ana, Ben
+child Riley born 2019-05-09
+from 2027-01-01 until Riley is 18
+exchange at 18:00
+usually Ana
+
+season Summer break from Jun 1 to Aug 15
+
+rule Weekends
+  with Ben
+  every month from 1st, 3rd, 5th Friday to Sunday
+
+rule Thursdays
+  with Ben
+  every week from Thursday 18:00 to Thursday 20:00
+  outside Summer break
+
+rule Spring vacation
+  with Ben in even years, Ana in odd years
+  every year from 2nd Friday of March to Sunday after 3rd Friday of March
+
+rule Summer
+  with Ben
+  every year from Jul 1 to Jul 31
+
+rule Christmas first part
+  with Ben in even years, Ana in odd years
+  every year from Friday before Dec 23 to Dec 28 12:00
+
+rule Christmas second part
+  with Ben in odd years, Ana in even years
+  every year from Dec 28 12:00 to Jan 3
+
+rule Thanksgiving
+  with Ben in odd years, Ana in even years
+  every year from Wednesday before Thanksgiving to Sunday after Thanksgiving
+
+rule Birthday
+  with the other home
+  every year from Riley's birthday 18:00 to Riley's birthday 20:00
+
+rule Father's Day
+  with Ben
+  every year from Friday before Father's Day to Father's Day
+
+rule Mother's Day
+  with Ana
+  every year from Friday before Mother's Day to Mother's Day
+
+group Holidays is Spring vacation, Summer, Christmas first part, Christmas second part, Thanksgiving, Father's Day, Mother's Day
+Holidays beat Weekends, Thursdays
+Birthday beats Holidays
+Birthday beats Weekends, Thursdays

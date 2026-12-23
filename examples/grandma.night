@@ -1,0 +1,28 @@
+plan "Three homes"
+
+homes Rosa, Luis, Grandma Jo
+child Sofia born 2021-02-11
+from 2027-02-01 until 2030-08-31
+exchange at 17:30
+usually Rosa
+
+rule Luis's weekends
+  with Luis
+  every 2 weeks from Friday to Monday 08:00
+  counting from 2027-02-05
+
+rule Night shifts
+  with Grandma Jo
+  every week from Tuesday to Wednesday 08:00
+  because Rosa works nights on Tuesdays
+
+rule Grandma's birthday
+  with Grandma Jo
+  every year from Sep 8 to Sep 9 08:00
+
+rule Three Kings
+  with Luis
+  every year from Jan 5 to Jan 6 19:00
+
+expect Sofia is with Luis on 2029-01-05 20:00
+expect handovers between 07:30 and 19:00

@@ -1,0 +1,21 @@
+plan "Week about"
+
+homes Priya, Sam
+child Ishaan born 2018-08-22
+from 2027-01-03 until Ishaan is 18
+exchange at 17:00
+
+rule Week about
+  rotate Priya 7, Sam 7
+  counting from 2027-01-03
+
+rule Thursday tea
+  with the other home
+  every week from Thursday 15:30 to Thursday 19:30
+  because seven days is a long time to wait
+
+Thursday tea beats Week about
+
+expect at most 7 nights in a row away from Priya
+expect at most 7 nights in a row away from Sam
+expect Sam has at least 49% of nights each year
