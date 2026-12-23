@@ -193,7 +193,7 @@ A promise, checked against every night. A broken one is an error that shows the 
 Other forms: `Ana has at least 40% of nights each year`, `Ana has Christmas Day in even years`, `Maya is with Ben on 2027-08-14`, `handovers between 07:30 and 19:00`, `at most 3 handovers each week`, `children together`.
 
 ```
-rule Week about
+rule Alternating weeks
   rotate Ana 7, Ben 7
   counting from 2027-01-04
 
