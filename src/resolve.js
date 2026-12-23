@@ -148,7 +148,7 @@ export function resolve(ast) {
     const w = { ...e.what, node: e }; if (w.home) w.homeIndex = find(homes, w.home, 'home'); if (w.child) w.childIndex = find(children, w.child, 'child');
     if (w.day) { w.at = compileDay(w.day); w.time ??= 720; } if (w.type === 'where') w.time ??= 720; return w;
   });
-  const model = { plan: only('plan')?.name ?? 'Untitled plan', homes: [...homes.values()].map(h => h.text), children: kids.length ? kids : [{ name: 'The child', born: null }], from: from * DAY, until: until * DAY, exchange: exchange ?? 1080, usually, rules, beats, orders, expects, ast };
+  const model = { plan: only('plan')?.name ?? 'Untitled plan', homes: [...homes.values()].map(h => h.text), children: kids.length ? kids : [{ name: 'The child', born: null }], from: from * DAY, until: until * DAY, exchange: exchange ?? 1080, usually, rules, beats, orders, expects, ast, groups: of('group').map(g => ({ name: g.name.text, members: groups.get(key(g.name.text)) ?? [] })) };
   return { model, diagnostics: out };
 }
 function cycle(edges, start) {

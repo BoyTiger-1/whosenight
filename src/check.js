@@ -7,7 +7,7 @@ import { CONFLICT, NONE, nightsOf, stateAt, stays, timeline } from './semantics.
 
 const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 export { plural };
-export const quote = name => (/^[\p{L}\p{N}][\p{L}\p{M}\p{N}_'’. -]*$/u.test(name) && !/(^|\s)(beats?|and|is|to|in|then|at|has|on|born|from|every|noon|midnight|-)(\s|$)/i.test(name) && !/ {2}/.test(name) ? name : `"${name}"`);
+export const quote = name => (/^[\p{L}\p{N}][\p{L}\p{M}\p{N}_'’. -]*$/u.test(name) && !/(^|\s)(beats?|and|is|to|in|then|at|has|on|born|from|every|noon|midnight|-)(\s|$)/i.test(name) && !/ {2}|(^|\s)\d+(\s|$)/.test(name) ? name : `"${name}"`);
 /** The same for rules, seasons and lists, where fewer words are taken. */
 export const quoteRule = name => (/^[\p{L}\p{N}][\p{L}\p{M}\p{N}_'’. -]*$/u.test(name) && !/(^|\s)(beats?|and|is|from|-)(\s|$)/i.test(name) && !/ {2}/.test(name) ? name : `"${name}"`);
 const span = minutes => { const h = minutes / 60; return h < 24 ? plural(Math.round(h * 10) / 10, 'hour') : plural(Math.round(h / 24), 'day'); };
@@ -18,7 +18,8 @@ export function orderPosition(ast) {
   for (const l of ast.lines) if (l.node && ['order', 'rule', 'clause', 'group'].includes(l.node.type)) { if (l.node.type === 'order' || kind !== 'order') { at = l.end; kind = l.node.type; } }
   return { at: at < 0 ? ast.source.length : at, gap: kind === 'order' ? '\n' : '\n\n' };
 }
-const orderFix = (model, a, b, title) => { const p = orderPosition(model.ast), text = `${list2(a, model)} ${a.length > 1 ? 'beat' : 'beats'} ${list2(b, model)}`; return { title: title ?? text, line: text, winners: a, edits: [{ start: p.at, end: p.at, text: p.gap + text }] }; };
+const orderFix = (model, a, b, title) => {
+  const p = orderPosition(model.ast), group = a.length > 1 && model.groups.find(g => a.every(i => g.members.includes(i)) && !b.some(i => g.members.includes(i))), text = `${group ? quoteRule(group.name) : list2(a, model)} ${a.length > 1 ? 'beat' : 'beats'} ${list2(b, model)}`; return { title: title ?? text, line: text, winners: a, edits: [{ start: p.at, end: p.at, text: p.gap + text }] }; };
 const list2 = (ids, model) => ids.map(i => quoteRule(model.rules[i].name)).join(', ');
 
 export function analyse(model) {

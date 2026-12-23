@@ -39,6 +39,8 @@ rule Father's Day
   with Ben
   every year from Father's Day 09:00 to Father's Day
 
+group Holidays is Thanksgiving, Christmas, New Year, July, Mother's Day, Father's Day
+
 expect Christmas Day alternates
 expect Ana has Mother's Day every year
 expect at most 16 nights in a row away from Ana

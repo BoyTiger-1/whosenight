@@ -2,19 +2,110 @@
  "childBirthday": {
   "days": 365,
   "clash": 4,
-  "first": "05-08",
-  "last": "05-13",
+  "dates": [
+   "05-08",
+   "05-09",
+   "05-11",
+   "05-13"
+  ],
   "pairs": {
    "Child's birthday / Mother's Day": 4
   }
  },
  "motherBirthday": {
   "days": 365,
-  "clash": 77
+  "clash": 77,
+  "dates": [
+   "Jan 1",
+   "Jan 2",
+   "Jan 3",
+   "Mar 22",
+   "Mar 23",
+   "Mar 24",
+   "Mar 25",
+   "Mar 26",
+   "Mar 27",
+   "Mar 28",
+   "Mar 29",
+   "Mar 30",
+   "Mar 31",
+   "Apr 1",
+   "Apr 2",
+   "Apr 3",
+   "Apr 4",
+   "Apr 5",
+   "Apr 10",
+   "Apr 11",
+   "Apr 12",
+   "Apr 13",
+   "Apr 14",
+   "Apr 15",
+   "Apr 16",
+   "Apr 17",
+   "May 9",
+   "May 23",
+   "May 24",
+   "May 25",
+   "May 26",
+   "May 27",
+   "May 28",
+   "May 29",
+   "May 30",
+   "May 31",
+   "Jun 15",
+   "Jun 16",
+   "Jun 17",
+   "Jun 18",
+   "Jun 19",
+   "Jun 20",
+   "Jul 4",
+   "Aug 29",
+   "Aug 30",
+   "Aug 31",
+   "Sep 1",
+   "Sep 2",
+   "Sep 3",
+   "Sep 4",
+   "Sep 5",
+   "Sep 6",
+   "Nov 21",
+   "Nov 22",
+   "Nov 23",
+   "Nov 24",
+   "Nov 25",
+   "Nov 26",
+   "Nov 27",
+   "Nov 28",
+   "Nov 29",
+   "Nov 30",
+   "Dec 17",
+   "Dec 18",
+   "Dec 19",
+   "Dec 20",
+   "Dec 21",
+   "Dec 22",
+   "Dec 23",
+   "Dec 24",
+   "Dec 25",
+   "Dec 26",
+   "Dec 27",
+   "Dec 28",
+   "Dec 29",
+   "Dec 30",
+   "Dec 31"
+  ]
  },
  "fatherBirthday": {
   "days": 365,
-  "clash": 6
+  "clash": 6,
+  "dates": [
+   "May 8",
+   "May 9",
+   "May 11",
+   "May 12",
+   "May 13",
+   "May 14"
+  ]
  },
  "newYear": {
   "changed": 62,
@@ -22,95 +113,77 @@
   "byDecember": [
    {
     "winter": 2027,
-    "ben": 9,
-    "ana": 1
+    "nights": "1101111111"
    },
    {
     "winter": 2028,
-    "ben": 3,
-    "ana": 7
+    "nights": "1110000000"
    },
    {
     "winter": 2029,
-    "ben": 7,
-    "ana": 3
+    "nights": "0001111111"
    },
    {
     "winter": 2030,
-    "ben": 3,
-    "ana": 7
+    "nights": "1110000000"
    },
    {
     "winter": 2031,
-    "ben": 7,
-    "ana": 3
+    "nights": "0001111111"
    },
    {
     "winter": 2032,
-    "ben": 5,
-    "ana": 5
+    "nights": "1110000110"
    },
    {
     "winter": 2033,
-    "ben": 7,
-    "ana": 3
+    "nights": "0001111111"
    },
    {
     "winter": 2034,
-    "ben": 5,
-    "ana": 5
+    "nights": "1110011000"
    },
    {
     "winter": 2035,
-    "ben": 7,
-    "ana": 3
+    "nights": "0001111111"
    }
   ],
   "byNewYear": [
    {
     "winter": 2027,
-    "ben": 2,
-    "ana": 8
+    "nights": "1100000000"
    },
    {
     "winter": 2028,
-    "ben": 10,
-    "ana": 0
+    "nights": "1111111111"
    },
    {
     "winter": 2029,
-    "ben": 0,
-    "ana": 10
+    "nights": "0000000000"
    },
    {
     "winter": 2030,
-    "ben": 10,
-    "ana": 0
+    "nights": "1111111111"
    },
    {
     "winter": 2031,
-    "ben": 1,
-    "ana": 9
+    "nights": "0000000001"
    },
    {
     "winter": 2032,
-    "ben": 10,
-    "ana": 0
+    "nights": "1111111111"
    },
    {
     "winter": 2033,
-    "ben": 2,
-    "ana": 8
+    "nights": "0000001100"
    },
    {
     "winter": 2034,
-    "ben": 10,
-    "ana": 0
+    "nights": "1111111111"
    },
    {
     "winter": 2035,
-    "ben": 2,
-    "ana": 8
+    "nights": "0000110000"
    }
   ],
   "warned": true,
@@ -119,13 +192,41 @@
  "firstWeekend": {
   "months": 120,
   "split": 34,
-  "next": [
-   "May 2027",
-   "August 2027",
-   "January 2028",
-   "April 2028",
-   "July 2028",
-   "October 2028"
+  "list": [
+   "2027-05",
+   "2027-08",
+   "2028-01",
+   "2028-04",
+   "2028-07",
+   "2028-10",
+   "2029-04",
+   "2029-07",
+   "2029-09",
+   "2029-12",
+   "2030-06",
+   "2030-09",
+   "2030-12",
+   "2031-02",
+   "2031-03",
+   "2031-06",
+   "2031-11",
+   "2032-02",
+   "2032-05",
+   "2032-08",
+   "2033-01",
+   "2033-05",
+   "2033-10",
+   "2034-01",
+   "2034-04",
+   "2034-07",
+   "2034-10",
+   "2035-04",
+   "2035-07",
+   "2035-09",
+   "2035-12",
+   "2036-03",
+   "2036-06",
+   "2036-11"
   ]
  },
  "longYears": [
