@@ -43,7 +43,7 @@ The editor is CodeMirror 6, the picture is a canvas, and Vite does the build. No
 
 "Even years" was the hard one. Whose year is a stay that starts on December 31? We decided it goes by the day named in the rule, so New Year's Eve 2028 counts as 2029 if you wrote "New Year's Day - 1 day". The winter check depends on that.
 
-We needed a way to know the compiler was right, so there is a second one. A separate function answers a single moment without the timeline, and the generated JavaScript is a third answer. A fuzzer writes random plans and compares all three. It found bugs we would not have thought of, like a yearly stay so long that it runs into itself the next year.
+We needed a way to know the compiler was right, so there is a second one. A separate function answers a single moment without the timeline, and for plans without errors the generated JavaScript is a third answer. A fuzzer writes random plans and compares them. It found bugs we would not have thought of, like a yearly stay so long that it runs into itself the next year.
 
 Leaving things out was hard too. There are no variables and no conditions. That means a make-up weekend rule, which one court form has, can't be written. In exchange, the whole plan can be checked by walking through it.
 
@@ -51,7 +51,7 @@ Leaving things out was hard too. There are no variables and no conditions. That 
 
 We wrote three published schedules in Whosenight. A Nebraska district form puts holidays above weekends but never ranks holidays against each other. With our example weekends and school dates filled in, 77 of the 365 possible birthdays for the mother put the child in two homes at once in some year. Mississippi's guidelines call the first weekend "the 1st Fri, Sat & Sun in the month", and in 34 of the 120 months from 2027 to 2036 those days aren't next to each other. Texas spells out what replaces what, and its order compiles clean.
 
-The last three fuzz runs checked 7,915 random plans at 1.97 million moments and the three answers always agreed. There are 78 unit tests and 24 browser tests as well.
+The last three fuzz runs checked 34,910 random plans at 8.6 million moments and the answers always agreed. There are 78 unit tests and 24 browser tests as well.
 
 It also caught us. Several of our own example plans had a missing order or a broken promise the first time we compiled them.
 

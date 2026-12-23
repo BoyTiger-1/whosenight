@@ -92,7 +92,7 @@ An editor with live messages and fixes, a picture with one thread per night for 
 ## How it was tested
 
 - 78 unit tests, including every example in the reference and every lesson answer.
-- A fuzzer writes random plans and compares three answers for the same moments: the timeline, the separate point query and the generated JavaScript. The last three runs covered 7,915 plans and 1.97 million moments with no difference. The same number of deliberately damaged texts never crashed it.
+- A fuzzer writes random plans and compares three answers for the same moments: the timeline, the separate point query and the generated JavaScript. The JavaScript joins in only when the plan has no errors, a little over half the time. The last three runs (seeds 41 to 43) covered 34,910 plans and 8.6 million moments with no difference. The same number of deliberately damaged texts never crashed it.
 - Hebrew holidays were compared with the calendar in ICU for 1950 to 2149, with no mismatch.
 - 24 browser tests on the built site: main flows, damaged links, downloads, five screen sizes, contrast, and a check that nothing is requested from another site.
 
