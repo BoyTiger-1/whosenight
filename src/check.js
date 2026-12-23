@@ -80,13 +80,13 @@ function gaps(model, children, out) {
 
 /** Two alternating holidays on each side of New Year that always fall to one home. */
 function winterTrap(model, all, out) {
-  const yearly = model.rules.filter(r => r.ok && r.kind === 'yearly' && r.parity && !r.partial && all[r.index].length > 1);
+  const yearly = model.rules.filter(r => r.ok && r.kind === 'yearly' && r.parity && all[r.index].length > 1);
   for (const a of yearly) for (const b of yearly) {
-    if (a === b || a.turns.even.length > 1 || b.turns.even.length > 1) continue;
+    if (a === b || !a.partial !== !b.partial || [a, b].some(r => r.turns.even?.length > 1 || r.turns.odd?.length > 1)) continue;
     const pairs = [];
     for (const x of all[a.index]) { const c = civil(Math.floor(x.start / DAY)); if (c.m !== 12) continue; const y = all[b.index].find(z => z.start >= x.start + DAY && z.start <= x.start + 21 * DAY && z.end > dayOf(c.y + 1, 1, 1) * DAY); if (y) pairs.push([x, y]); }
-    if (pairs.length < 2 || !pairs.every(([x, y]) => x.home === y.home) || new Set(pairs.map(p => p[0].home)).size < 2) continue;
-    const [x, y] = pairs[0], who = model.homes[x.home], quiet = b.because || a.because, w = b.clause.with, t = w.turns.list, swap = `with ${t.map((_, i) => `${t[1 - i].homes.map(h => quote(h.text)).join(' then ')} in ${t[i].years} years`).join(', ')}`;
+    if (pairs.length < 2 || !pairs.every(([x, y]) => x.home === y.home) || (!a.partial && new Set(pairs.map(p => p[0].home)).size < 2)) continue;
+    const [x, y] = pairs[0], who = model.homes[x.home], quiet = b.because || a.because, w = b.clause.with, t = w.turns.list, swap = `with ${t.map(x => `${quote(x.homes[0].text)} in ${x.years === 'even' ? 'odd' : 'even'} years`).join(', ')}`;
     b.trapped = true;
     out.push(diag('N401', quiet ? 'note' : 'warning', `${a.name} and ${b.name} always go to the same home in the same winter`, w, {
       when: x.start, related: [{ start: a.clause.with.start, end: a.clause.with.end, label: '' }],

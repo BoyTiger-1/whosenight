@@ -1,0 +1,145 @@
+{
+ "childBirthday": {
+  "days": 365,
+  "clash": 4,
+  "first": "05-08",
+  "last": "05-13",
+  "pairs": {
+   "Child's birthday / Mother's Day": 4
+  }
+ },
+ "motherBirthday": {
+  "days": 365,
+  "clash": 77
+ },
+ "fatherBirthday": {
+  "days": 365,
+  "clash": 6
+ },
+ "newYear": {
+  "changed": 62,
+  "total": 3781,
+  "byDecember": [
+   {
+    "winter": 2027,
+    "ben": 9,
+    "ana": 1
+   },
+   {
+    "winter": 2028,
+    "ben": 3,
+    "ana": 7
+   },
+   {
+    "winter": 2029,
+    "ben": 7,
+    "ana": 3
+   },
+   {
+    "winter": 2030,
+    "ben": 3,
+    "ana": 7
+   },
+   {
+    "winter": 2031,
+    "ben": 7,
+    "ana": 3
+   },
+   {
+    "winter": 2032,
+    "ben": 5,
+    "ana": 5
+   },
+   {
+    "winter": 2033,
+    "ben": 7,
+    "ana": 3
+   },
+   {
+    "winter": 2034,
+    "ben": 5,
+    "ana": 5
+   },
+   {
+    "winter": 2035,
+    "ben": 7,
+    "ana": 3
+   }
+  ],
+  "byNewYear": [
+   {
+    "winter": 2027,
+    "ben": 2,
+    "ana": 8
+   },
+   {
+    "winter": 2028,
+    "ben": 10,
+    "ana": 0
+   },
+   {
+    "winter": 2029,
+    "ben": 0,
+    "ana": 10
+   },
+   {
+    "winter": 2030,
+    "ben": 10,
+    "ana": 0
+   },
+   {
+    "winter": 2031,
+    "ben": 1,
+    "ana": 9
+   },
+   {
+    "winter": 2032,
+    "ben": 10,
+    "ana": 0
+   },
+   {
+    "winter": 2033,
+    "ben": 2,
+    "ana": 8
+   },
+   {
+    "winter": 2034,
+    "ben": 10,
+    "ana": 0
+   },
+   {
+    "winter": 2035,
+    "ben": 2,
+    "ana": 8
+   }
+  ],
+  "warned": true,
+  "warnedA": false
+ },
+ "firstWeekend": {
+  "months": 120,
+  "split": 34,
+  "next": [
+   "May 2027",
+   "August 2027",
+   "January 2028",
+   "April 2028",
+   "July 2028",
+   "October 2028"
+  ]
+ },
+ "longYears": [
+  2032,
+  2037,
+  2043,
+  2048
+ ],
+ "texas": {
+  "ok": true,
+  "nights": 3781,
+  "warnings": 0,
+  "withoutOrder": {
+   "clashes": 11
+  }
+ }
+}
