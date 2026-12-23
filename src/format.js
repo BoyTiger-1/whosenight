@@ -58,6 +58,7 @@ export function lineText(n) {
     case 'rule': return `rule ${qr(n.name)}`;
     case 'group': return `group ${qr(n.name)} is ${rules(n.members)}`;
     case 'order': return n.tiers.map(rules).reduce((a, b, i) => `${a} ${n.tiers[i - 1].length > 1 ? 'beat' : n.verbs[i - 1]} ${b}`);
+    case 'note': return `note ${isoDate(n.date.day)} ${text(n.text)}`;
     case 'expect': return `expect ${expectText(n.what)}`;
     default: switch (n.word) {
       case 'with': return `  with ${turnsText(n.turns)}`;

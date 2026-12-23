@@ -4,7 +4,7 @@
 // start/end are offsets into the source, so the CLI and the editor share them.
 
 export const CODES = {
-  N101: ['Line not understood', 'Every line starts with a keyword (plan, homes, child, from, exchange, usually, day, dates, rule, group, expect), or it sets an order, like "Thanksgiving beats Weekends". Lines inside a rule start with with, every, once, rotate, counting, for or because.'],
+  N101: ['Line not understood', 'Every line starts with a keyword (plan, homes, child, from, exchange, usually, day, dates, rule, group, expect, note), or it sets an order, like "Thanksgiving beats Weekends". Lines inside a rule start with with, every, once, rotate, counting, for or because.'],
   N102: ['Something is missing or left over', 'The line starts well and then goes wrong. The message says what was expected at the marked place.'],
   N103: ['Date written in an unclear way', '04/05/2027 is April 5 in one country and 4 May in another. Dates are written year-month-day: 2027-04-05.'],
   N104: ['Time written in an unclear way', 'Times use the 24 hour clock: 18:00. "Midnight" is refused because "midnight on Friday" can mean the start or the end of Friday. Write 00:00 for the start of the day or 24:00 for its end.'],
@@ -32,6 +32,7 @@ export const CODES = {
   N408: ['Year is not clear', 'The stay runs over New Year. "In even years" goes by the named day in the "from" line, and readers often assume the other year.'],
   N409: ['Order that never matters', 'These rules never disagree at the same moment, so the line has no effect. It is harmless.'],
   N410: ['Only some years are covered', 'The rule says who it is with in even years but not in odd years, or the other way round. In the other years the ordinary schedule applies.'],
+  N411: ['Note outside the plan', 'A "note" line writes something on one day. This day is before the plan starts or after it ends.'],
   N501: ['Expectation not met', 'An "expect" line is a promise the plan makes. The compiler checks it against every night and shows the first place it breaks.'],
 };
 

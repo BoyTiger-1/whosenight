@@ -5,7 +5,7 @@
 import { WEEKDAYS, MONTHS, SHORT_MONTHS, daysIn, dayOf, LISTED_DAYS } from './calendar.js';
 import { diag, closest } from './diagnostics.js';
 
-const STATEMENTS = ['plan', 'homes', 'child', 'from', 'exchange', 'usually', 'day', 'dates', 'season', 'rule', 'group', 'expect'];
+const STATEMENTS = ['plan', 'homes', 'child', 'from', 'exchange', 'usually', 'day', 'dates', 'season', 'rule', 'group', 'expect', 'note'];
 const CLAUSES = ['with', 'every', 'once', 'rotate', 'counting', 'during', 'outside', 'for', 'because'];
 const COUNT_WORDS = { __proto__: null, first: 1, second: 2, third: 3, fourth: 4, fifth: 5 };
 const TOKEN = /(\d{4}-\d{1,2}-\d{1,2})|(\d{1,4}[/.]\d{1,2}[/.]\d{2,4})|(\d{1,2}:\d{2}(?:\s?[ap]m\b)?)|(\d{1,2}\s?[ap]m\b)|(\d+(?:st|nd|rd|th)\b)|(\d+)|"([^"]*)"|([\p{L}_][\p{L}\p{M}\p{N}_'’.]*(?:-[\p{L}\p{N}][\p{L}\p{M}\p{N}_'’.]*)*)|([-+,%])|(\S)/giu;
@@ -268,6 +268,7 @@ const statements = {
   rule(l) { const name = l.name('a name'); l.finish(); return { type: 'rule', name, clauses: [] }; },
   group(l) { const name = l.name('a name', ['is']); l.expect('is', 'and the rules in it'); const members = l.names('a rule', ['and']); l.finish(); return { type: 'group', name, members }; },
   expect: l => ({ type: 'expect', what: expectation(l) }),
+  note(l) { const date = l.date(); return { type: 'note', date, text: l.rest() }; },
 };
 function order(l) {
   const tiers = [], verbs = [];
@@ -284,7 +285,7 @@ export function parse(source) {
       const l = new Line(source, tokens, tokens.at(-1).end), first = tokens[0], word = first.kind === 'word' ? first.text.toLowerCase() : '';
       const indented = /^\s/.test(text), inRule = block?.type === 'rule', span = { start: first.start, end: tokens.at(-1).end };
       try {
-        const isOrder = tokens.some((t, i) => i > 0 && t.kind === 'word' && /^beats?$/i.test(t.text)) && !['because', 'plan', 'expect'].includes(word);
+        const isOrder = tokens.some((t, i) => i > 0 && t.kind === 'word' && /^beats?$/i.test(t.text)) && !['because', 'plan', 'expect', 'note'].includes(word);
         if (isOrder) { line.node = { ...order(l), ...span }; block = null; } else if (block?.type === 'dates' && ['date', 'slashdate'].includes(first.kind)) {
           const from = l.date(), t1 = l.time(); l.expect('to', 'and the last day'); const to = l.date(), t2 = l.time(); l.finish();
           line.node = { type: 'entry', from, to, fromTime: t1, toTime: t2, ...span }; block.entries.push(line.node);

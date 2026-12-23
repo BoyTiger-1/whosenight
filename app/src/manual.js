@@ -16,6 +16,7 @@ export const MANUAL = [
   e('day', 'day', ['Gives a day of the year a name of your own. It can then be used in any rule.'], 'day Grandma’s day is 2nd Sunday of September\n\nrule Grandma’s lunch\n  with Ben\n  every year from Grandma’s day 11:00 to Grandma’s day 17:00'),
   e('beats', 'beats and group', ['When two rules want different homes at the same moment, the plan must say which wins. There is no default. `A beats B beats C` also means A beats C. A circle is an error.', 'A `group` names several rules so one line can order them all.', 'Rules that agree with each other never clash, whatever their order.'], "rule Weekends\n  with Ben\n  every week from Friday to Sunday\n\nrule Mother's Day\n  with Ana\n  every year from Mother's Day 09:00 to Mother's Day\n\nrule Easter\n  with Ana\n  every year from Easter - 2 days to Easter + 1 day\n\ngroup Holidays is Mother's Day, Easter\nHolidays beat Weekends"),
   e('expect', 'expect', ['A promise, checked against every night. A broken one is an error that shows the first place it fails.', 'Other forms: `Ana has at least 40% of nights each year`, `Ana has Christmas Day in even years`, `Maya is with Ben on 2027-08-14`, `handovers between 07:30 and 19:00`, `at most 3 handovers each week`, `children together`.'], 'rule Alternating weeks\n  rotate Ana 7, Ben 7\n  counting from 2027-01-04\n\nexpect at most 7 nights in a row away from Ana\nexpect Ben has at least 45% of nights each year', TOP),
+  e('note', 'note', ['Something written on one day, like on a kitchen calendar. It has no effect on where the child is. It is printed on that day and goes into the calendar file.'], 'note 2027-03-04 Dentist at 15:30\nnote 2027-03-12 Bring the violin'),
   e('because', 'because', ['A reason, kept with the rule and printed in the plain-words version. It also turns the compiler’s warnings about that rule into notes. It never silences an error.'], 'rule Night shifts\n  with Ben\n  every week from Tuesday to Wednesday 06:00\n  because Ana works nights on Tuesdays'),
 ];
 export const GRAMMAR = `plan        = { line newline } ;
@@ -32,7 +33,8 @@ statement   = "plan" text
             | "dates" name                      (* entries follow *)
             | "rule" name                       (* clauses follow *)
             | "group" name "is" rule { ( "," | "and" ) rule }
-            | "expect" promise ;
+            | "expect" promise
+            | "note" date text ;
 order       = rules ( "beats" | "beat" ) rules { ( "beats" | "beat" ) rules } ;
 rules       = rule { ( "," | "and" ) rule } ;
 entry       = date [ time ] "to" date [ time ] ;

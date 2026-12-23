@@ -15,11 +15,12 @@ const HELP = `whosenight: check and compile shared custody schedules
   whosenight explain N301                what a message means
 
   -o file     write the result to a file
+  --remind 24 with "build --to ics": an alarm this many hours before each handover
   --home Ana  with "build --to ics": only the stays with Ana
 
 Exit code: 0 fine, 1 the plan has errors, 2 the command was wrong.`;
 const colour = process.stdout.isTTY && !process.env.NO_COLOR, argv = process.argv.slice(2), opts = {}, args = [];
-for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (['-o', '--to', '--home', '--child'].includes(a)) opts[a.replace(/^-+/, '')] = argv[++i]; else if (a.startsWith('-') && a !== '-') opts[a.replace(/^-+/, '')] = true; else args.push(a); }
+for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (['-o', '--to', '--home', '--child', '--remind'].includes(a)) opts[a.replace(/^-+/, '')] = argv[++i]; else if (a.startsWith('-') && a !== '-') opts[a.replace(/^-+/, '')] = true; else args.push(a); }
 const die = (msg, code = 2) => { console.error(msg); process.exit(code); }, [command, file, extra] = args;
 const read = f => { if (!f) die('Which file? Try: whosenight --help'); try { return readFileSync(f === '-' ? 0 : f, 'utf8'); } catch (e) { return die(`Cannot read ${f}: ${e.code ?? e.message}`); } };
 const show = (p, f, min = 'note') => { const list = p.diagnostics.filter(d => min !== 'error' || d.severity === 'error'); for (const d of list) console.error(`${W.render(p.source, d, { file: basename(f), colour })}\n`); };
@@ -40,7 +41,7 @@ const commands = {
   },
   build() {
     const p = good(file), kind = opts.to; let home = null; if (opts.home) { home = p.model.homes.findIndex(h => h.toLowerCase() === String(opts.home).toLowerCase()); if (home < 0) die(`No home called ${opts.home}`); }
-    const make = { ics: () => W.toICS(p, { home }), js: () => W.toJS(p), csv: () => W.toCSV(p), json: () => W.toJSON(p), words: () => `${p.model.plan}\n\n${W.toWords(p).map((w, i) => `${i + 1}. ${w.title}. ${w.text}`).join('\n\n')}` };
+    const make = { ics: () => W.toICS(p, { home, remind: Math.max(0, Number(opts.remind) || 0) * 60 }), js: () => W.toJS(p), csv: () => W.toCSV(p), json: () => W.toJSON(p), words: () => `${p.model.plan}\n\n${W.toWords(p).map((w, i) => `${i + 1}. ${w.title}. ${w.text}`).join('\n\n')}` };
     if (!Object.hasOwn(make, kind ?? '')) die('Use --to with ics, js, csv, json or words'); output(make[kind]());
   },
   format() { const s = read(file), f = W.format(s); if (opts.write && file !== '-') { if (f !== s) writeFileSync(file, f); console.log(f === s ? 'Already tidy.' : `Tidied ${file}`); } else output(f); },

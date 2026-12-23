@@ -24,3 +24,4 @@ export function compile(source) {
 export { format, lineText, dayText } from './format.js';
 export { toJS, toICS, toCSV, toJSON, toWords, totals, visits, chain } from './emit.js';
 export { diff, repair } from './tools.js';
+export { addRule, removeRule, changeRule, addOrder, setNote, freeName, agreeSwap, isBase, isBig } from './edit.js';

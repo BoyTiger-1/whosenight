@@ -15,13 +15,19 @@ export function toCSV(p) {
   return `${rows.join('\r\n')}\r\n`;
 }
 export function toJSON(p) {
-  const { model } = p; return JSON.stringify({ plan: model.plan, homes: model.homes, from: isoDate(model.from / DAY), until: isoDate(model.until / DAY), children: p.children.map(c => ({ name: c.name, stays: visits(c.segments).map(v => ({ home: model.homes[v.home], start: isoMoment(v.start), end: isoMoment(v.end), rules: v.by.map(b => ruleName(model, b).replace(/"/g, '')) })) })) }, null, 2);
+  const { model } = p; return JSON.stringify({ plan: model.plan, homes: model.homes, from: isoDate(model.from / DAY), until: isoDate(model.until / DAY), notes: model.notes.map(n => ({ date: isoDate(n.day), text: n.text })), children: p.children.map(c => ({ name: c.name, stays: visits(c.segments).map(v => ({ home: model.homes[v.home], start: isoMoment(v.start), end: isoMoment(v.end), rules: v.by.map(b => ruleName(model, b).replace(/"/g, '')) })) })) }, null, 2);
 }
 
-/** iCalendar, RFC 5545, with floating local times. Pass a home to export only its stays. */
-export function toICS(p, { home = null, stamp = '20270101T000000Z' } = {}) {
+/**
+ * iCalendar, RFC 5545, with floating local times. Pass a home to export only
+ * its stays, and `remind` (minutes) for an alarm before each handover. Notes
+ * become all-day entries.
+ */
+export function toICS(p, { home = null, stamp = '20270101T000000Z', remind = 0 } = {}) {
   const { model } = p, esc = s => s.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n'), at = t => isoMoment(t).replace(/[-:]/g, '') + '00', out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Whosenight//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(model.plan)}`];
-  p.children.forEach((c, ci) => { for (const v of visits(c.segments)) if (home === null || v.home === home) out.push('BEGIN:VEVENT', `UID:${ci}-${at(v.start)}-${v.home}@whosenight`, `DTSTAMP:${stamp}`, `DTSTART:${at(v.start)}`, `DTEND:${at(v.end)}`, `SUMMARY:${esc(`${c.name} with ${model.homes[v.home]}`)}`, `DESCRIPTION:${esc(`By ${list(v.by.map(b => ruleName(model, b)))}`)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT'); });
+  p.children.forEach((c, ci) => { for (const v of visits(c.segments)) if (home === null || v.home === home) out.push('BEGIN:VEVENT', `UID:${ci}-${at(v.start)}-${v.home}@whosenight`, `DTSTAMP:${stamp}`, `DTSTART:${at(v.start)}`, `DTEND:${at(v.end)}`, `SUMMARY:${esc(`${c.name} with ${model.homes[v.home]}`)}`, `DESCRIPTION:${esc(`By ${list(v.by.map(b => ruleName(model, b)))}`)}`, 'TRANSP:TRANSPARENT', ...(remind > 0 && v.start > model.from ? ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`${c.name} goes to ${model.homes[v.home]} at ${clock(v.start)}`)}`, `TRIGGER:-PT${Math.round(remind)}M`, 'END:VALARM'] : []), 'END:VEVENT'); });
+  const ymd = d => isoDate(d).replace(/-/g, '');
+  model.notes.forEach((n, i) => { if (n.day * DAY >= model.from && n.day * DAY < model.until) out.push('BEGIN:VEVENT', `UID:note-${i}-${ymd(n.day)}@whosenight`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(n.day)}`, `DTEND;VALUE=DATE:${ymd(n.day + 1)}`, `SUMMARY:${esc(n.text)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT'); });
   out.push('END:VCALENDAR'); return `${out.map(fold).join('\r\n')}\r\n`;
 }
 const bytes = s => new TextEncoder().encode(s).length;

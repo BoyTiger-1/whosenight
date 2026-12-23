@@ -21,6 +21,7 @@ export function randomPlan(r) {
     if (kids.length > 1 && some(.25)) out.push(`  for ${pick(kids)}`); if (some(.1)) out.push('  because it was agreed');
   }
   if (names.length > 1) { out.push(''); if (some(.7)) out.push(names.join(' beats ')); else for (let i = 0; i < int(1, 3); i++) { const a = int(0, names.length - 2); out.push(`${names[a]} beats ${names[int(a + 1, names.length - 1)]}`); } }
+  if (some(.2)) out.push(`note ${date()} ${pick(['Dentist at 15:30', 'Violin beats football', 'Bring "both" bags', 'Every week from now, 100%'])}`);
   if (some(.5)) out.push(pick(['expect Christmas Day alternates', 'expect Ana has at least 40% of nights each year', 'expect at most 9 nights in a row away from Ben', 'expect at most 4 handovers each week', 'expect handovers between 07:00 and 20:00', "expect Ana has Mother's Day every year", 'expect children together']));
   return `${out.join('\n')}\n`;
 }
