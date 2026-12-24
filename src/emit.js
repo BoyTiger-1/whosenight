@@ -9,9 +9,27 @@ export function visits(segments) {
   const out = []; for (const s of segments) { const l = out.at(-1); if (l && l.home === s.home) { l.end = s.end; if (!l.by.includes(s.by)) l.by.push(s.by); } else out.push({ start: s.start, end: s.end, home: s.home, by: [s.by] }); } return out;
 }
 
+// Spreadsheet cells: quoted when needed, and never read as a formula.
+const cell = s => (/^[=+\-@\t]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+
 export function toCSV(p) {
-  const cell = s => (/^[=+\-@\t]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s), rows = ['child,night,weekday,home'], first = p.model.from / DAY;
+  const rows = ['child,night,weekday,home'], first = p.model.from / DAY;
   for (const c of p.children) c.nights.forEach((h, i) => rows.push([cell(c.name), isoDate(first + i), WEEKDAYS[mod(first + i + 3, 7)], cell(p.model.homes[h])].join()));
+  return `${rows.join('\r\n')}\r\n`;
+}
+/**
+ * Every change of home for one child: when, from which home, to which, and the
+ * rule behind it. A stay that hands back to the usual home names the rule that ends.
+ */
+export function handovers(p, child = 0) {
+  const { model } = p, v = visits(p.children[child].segments), name = b => (b < 0 ? '' : ruleName(model, b)), out = [];
+  for (let i = 1; i < v.length; i++) { const a = v[i - 1], b = v[i]; if (a.home < 0 || b.home < 0) continue; const why = name(b.by[0]), end = name(a.by.at(-1)); out.push({ at: b.start, from: a.home, to: b.home, because: why || (end ? `${end} ends` : '') }); }
+  return out;
+}
+/** Handovers as a spreadsheet, one row each, for every child. */
+export function toHandovers(p) {
+  const rows = ['child,date,weekday,time,from,to,because'];
+  p.children.forEach((c, k) => { for (const h of handovers(p, k)) { const d = Math.floor(h.at / DAY); rows.push([cell(c.name), isoDate(d), WEEKDAYS[mod(d + 3, 7)], clock(h.at), cell(p.model.homes[h.from]), cell(p.model.homes[h.to]), cell(h.because)].join()); } });
   return `${rows.join('\r\n')}\r\n`;
 }
 export function toJSON(p) {

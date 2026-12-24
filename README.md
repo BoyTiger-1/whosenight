@@ -40,7 +40,7 @@ It gives the first date, says how often it happens and offers the lines that wou
 - **Big days.** A sheet of stickers. Pick one, say who has it, change it or peel it off.
 - **Years.** The whole childhood as the rings of a tree. Turn the hand to a day and see who has it every year. Nights, handovers and the longest time apart are below.
 - **Swap.** Ask for nights with a card you send as a link, and offer some back. The other home answers with a link, and both end up with the same calendar.
-- **Print.** A picture calendar for the wall, four weeks for the fridge, a list of every handover in a year with the rule behind each one, a phone file with handover reminders, and an agreement with room to sign. The agreement ends with a table of nights in each home, year by year.
+- **Print.** A picture calendar for the wall, four weeks for the fridge, a list of every handover in a year with the rule behind each one (also as a spreadsheet), a phone file with handover reminders, and an agreement with room to sign. The agreement ends with a table of nights in each home, year by year.
 - **Find a night.** "Christmas 2031", "24 Dec 2031" or "Easter 2029".
 
 Everything saves as you go, and Undo takes back any change. Who it is for and why: [docs/PRODUCT.md](docs/PRODUCT.md).
@@ -54,6 +54,7 @@ node bin/whosenight.js check examples/start-here.night     # broken on purpose
 node bin/whosenight.js repair examples/start-here.night    # finds the missing line
 node bin/whosenight.js ask examples/rivera.night 2031-12-24
 node bin/whosenight.js build examples/rivera.night --to ics -o maya.ics
+node bin/whosenight.js build examples/rivera.night --to handovers -o handovers.csv
 ```
 
 The calendar:
@@ -82,7 +83,7 @@ Where a one-line repair exists, the message offers it. `repair` also tries combi
 ## How it works
 
 ```
-text -> tokens -> tree -> names -> stays -> timeline -> checks -> ics, csv, json, js, words
+text -> tokens -> tree -> names -> stays -> timeline -> checks -> ics, csv, handovers, json, js, words
 ```
 
 | File | Job |
@@ -91,12 +92,12 @@ text -> tokens -> tree -> names -> stays -> timeline -> checks -> ics, csv, json
 | `src/resolve.js` | Turns names into references and orders `beats` into a graph. A circle is an error. |
 | `src/semantics.js` | Expands rules into stays, sweeps them into a timeline. `stateAt` answers one moment on its own, without the timeline. |
 | `src/check.js` | The domain checks and their fixes. |
-| `src/emit.js` | Calendar, spreadsheet, JSON, plain words, and a JavaScript module with no imports. |
+| `src/emit.js` | Calendar, spreadsheets of nights and of handovers, JSON, plain words, and a JavaScript module with no imports. |
 | `src/tools.js` | Comparing two plans, and the repair search. |
 | `src/calendar.js` | Dates without the `Date` object, and holidays including Easter, Passover and Hanukkah. |
 | `src/edit.js` | Changes a plan by editing its text: add, change or remove a rule, set an order, write a note, agree a swap. |
 
-The compiler is about 1,370 lines with no dependencies. The browser and the terminal run the same files.
+The compiler is about 1,390 lines with no dependencies. The browser and the terminal run the same files.
 
 The JavaScript back end does one real transformation. Once a plan has no errors, the partial order made by `beats` can be flattened into a single list, and the first rule that applies wins. Rules that can never win are dropped.
 
@@ -110,7 +111,7 @@ Plans stay in your browser. A shared link holds the whole plan, names and birth 
 
 ## How it was tested
 
-- 90 unit tests, including every example in the reference and every lesson answer.
+- 91 unit tests, including every example in the reference and every lesson answer.
 - A fuzzer writes random plans and compares three answers for the same moments: the timeline, the separate point query and the generated JavaScript. The JavaScript joins in only when the plan has no errors, a little over half the time. The last three runs (seeds 61 to 63) covered 28,552 plans and 7.1 million moments with no difference. The same number of deliberately damaged texts never crashed it.
 - Hebrew holidays were compared with the calendar in ICU for 1950 to 2149, with no mismatch.
 - 36 browser tests on the built site: the first visit, sorting out, a swap between two browsers, printing to PDF, the back pages, damaged links, six screen sizes with a check that no control covers another, contrast, keyboard, and a check that nothing is requested from another site.

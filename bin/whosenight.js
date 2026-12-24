@@ -7,7 +7,7 @@ const HELP = `whosenight: check and compile shared custody schedules
 
   whosenight check plan.night            find nights with two homes or none
   whosenight ask plan.night 2031-12-24   whose night is it, and which rule says so
-  whosenight build plan.night --to ics   also: js, csv, json, words
+  whosenight build plan.night --to ics   also: js, csv, handovers, json, words
   whosenight format plan.night           print the tidy version (--write to save)
   whosenight diff old.night new.night    which nights change
   whosenight repair plan.night           search for the smallest fix
@@ -41,8 +41,8 @@ const commands = {
   },
   build() {
     const p = good(file), kind = opts.to; let home = null; if (opts.home) { home = p.model.homes.findIndex(h => h.toLowerCase() === String(opts.home).toLowerCase()); if (home < 0) die(`No home called ${opts.home}`); }
-    const make = { ics: () => W.toICS(p, { home, remind: Math.max(0, Number(opts.remind) || 0) * 60 }), js: () => W.toJS(p), csv: () => W.toCSV(p), json: () => W.toJSON(p), words: () => `${p.model.plan}\n\n${W.toWords(p).map((w, i) => `${i + 1}. ${w.title}. ${w.text}`).join('\n\n')}` };
-    if (!Object.hasOwn(make, kind ?? '')) die('Use --to with ics, js, csv, json or words'); output(make[kind]());
+    const make = { ics: () => W.toICS(p, { home, remind: Math.max(0, Number(opts.remind) || 0) * 60 }), js: () => W.toJS(p), csv: () => W.toCSV(p), handovers: () => W.toHandovers(p), json: () => W.toJSON(p), words: () => `${p.model.plan}\n\n${W.toWords(p).map((w, i) => `${i + 1}. ${w.title}. ${w.text}`).join('\n\n')}` };
+    if (!Object.hasOwn(make, kind ?? '')) die('Use --to with ics, js, csv, handovers, json or words'); output(make[kind]());
   },
   format() { const s = read(file), f = W.format(s); if (opts.write && file !== '-') { if (f !== s) writeFileSync(file, f); console.log(f === s ? 'Already tidy.' : `Tidied ${file}`); } else output(f); },
   diff() { const a = good(file), b = good(extra), d = W.diff(a, b); if (!d) die('The two plans do not cover the same dates.', 1); console.log(`${W.plural(d.changed, 'night')} of ${d.total.toLocaleString('en-US')} change.`); for (const m of d.moved) console.log(`  ${m.nights} from ${m.before} to ${m.after}`); for (const r of d.runs.slice(0, 20)) console.log(`  ${W.longDate(r.first)}${r.last > r.first ? ` to ${W.longDate(r.last)}` : ''}: ${r.before} -> ${r.after}`); if (d.runs.length > 20) console.log(`  and ${d.runs.length - 20} more`); },

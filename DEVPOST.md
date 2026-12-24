@@ -33,13 +33,13 @@ If two rules disagree, the compiler names both, gives the first date and offers 
 
 ## How we built it
 
-The compiler is about 1,370 lines of JavaScript with no dependencies. The terminal and the browser run the same files.
+The compiler is about 1,390 lines of JavaScript with no dependencies. The terminal and the browser run the same files.
 
 Nothing on the calendar has its own idea of the schedule. A sticker, a swap or a note is an edit to the text of the plan, which is then compiled again. So the wall, the phone file, the agreement and the card can't drift apart, and undo is just the text from before.
 
 The parser is written by hand and works line by line, so one bad line gives one error and the rest still gets checked. Each rule becomes a list of stays with a start minute and an end minute. A sweep over all of them finds the stretches where the strongest rules want different homes. `beats` makes a graph, and a circle in it is an error.
 
-There are five outputs. The JavaScript one is the most fun: once a plan has no errors, the "who beats whom" graph can be flattened into one list where the first rule that applies wins, and rules that can never win are thrown out.
+There are six outputs. The JavaScript one is the most fun: once a plan has no errors, the "who beats whom" graph can be flattened into one list where the first rule that applies wins, and rules that can never win are thrown out.
 
 The pictures are drawn in code on a canvas: one valley, cut like a lino print and inked again for each month, with light in the windows of the home the child is in. The editor is CodeMirror 6, and Vite does the build. No server. A shared link carries the plan after the `#`, which browsers don't send to the site.
 
@@ -57,7 +57,7 @@ Leaving things out was hard too. There are no variables and no conditions. That 
 
 We wrote three published schedules in Whosenight. A Nebraska district form puts holidays above weekends but never ranks holidays against each other. With our example weekends and school dates filled in, 77 of the 365 possible birthdays for the mother put the child in two homes at once in some year. Mississippi's guidelines call the first weekend "the 1st Fri, Sat & Sun in the month", and in 34 of the 120 months from 2027 to 2036 those days aren't next to each other. Texas spells out what replaces what, and its order compiles clean.
 
-The last three fuzz runs checked 28,552 random plans at 7.1 million moments and the answers always agreed. There are 90 unit tests and 36 browser tests as well. One of them sends a swap from one browser to another and checks that both homes end up with the same calendar.
+The last three fuzz runs checked 28,552 random plans at 7.1 million moments and the answers always agreed. There are 91 unit tests and 36 browser tests as well. One of them sends a swap from one browser to another and checks that both homes end up with the same calendar.
 
 It also caught us. Several of our own example plans had a missing order or a broken promise the first time we compiled them.
 
