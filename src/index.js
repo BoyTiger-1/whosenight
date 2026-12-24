@@ -21,7 +21,7 @@ export function compile(source) {
   diagnostics.sort((a, b) => RANK[a.severity] - RANK[b.severity] || a.start - b.start);
   return { source, ast, model, children, diagnostics, ok: !diagnostics.some(d => d.severity === 'error') };
 }
-export { format, lineText, dayText } from './format.js';
+export { format, lineText, dayText, turnsText } from './format.js';
 export { toJS, toICS, toCSV, toJSON, toWords, totals, visits, chain } from './emit.js';
 export { diff, repair } from './tools.js';
 export { addRule, removeRule, changeRule, addOrder, setNote, freeName, agreeSwap, isBase, isBig } from './edit.js';

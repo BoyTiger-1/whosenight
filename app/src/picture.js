@@ -15,10 +15,10 @@ export function picture(el, { homes = 2, plain = false, low, weather = true } = 
   const fit = c => { const dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g; };
   const copy = (c, o) => { const s = print(W, H, { month, homes, plain, low, ...o }); c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); };
   function paint() {
-    if (dead || !W || !H) return; P = place(W, H, homes, { low }); copy(day, { dark: false }); dark.width = 0; if (state.dark) copy(dark, { dark: true }); else (window.requestIdleCallback ?? setTimeout)(() => { if (!dead && W && !dark.width) copy(dark, { dark: true }); });
+    if (dead || !W || !H) return; P = place(W, H, homes, { low, plain }); copy(day, { dark: false }); dark.width = 0; if (state.dark) copy(dark, { dark: true }); else (window.requestIdleCallback ?? setTimeout)(() => { if (!dead && W && !dark.width) copy(dark, { dark: true }); });
     lights.forEach((c, i) => drawLight(fit(c), P.at[i], i)); sky(); weatherStart(); el.dispatchEvent(new CustomEvent('placed', { detail: P }));
   }
-  function sky() { const g = fit(moon); if (state.date !== null && P) drawMoon(g, P.sun.x, P.sun.y, P.sun.r, state.date); }
+  function sky() { const g = fit(moon); if (state.date !== null && P) drawMoon(g, P, state.date); }
   // Snow, rain, petals or leaves. It stops for people who prefer less motion.
   function weatherStart() {
     cancelAnimationFrame(frame); const kind = INKS[month].fall, g = fit(air); if (!weather || !kind || calm()) return; const n = Math.round(Math.min(70, W / 18) * (kind === 'rain' ? 1.3 : kind === 'snow' ? 1.2 : .4)); bits = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, s: .5 + Math.random(), a: Math.random() * 6 })); let last = 0;

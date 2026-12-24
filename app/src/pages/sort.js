@@ -6,6 +6,7 @@ import { month as inks } from '../main.js';
 import { threads } from '../weave.js';
 
 export const title = 'Sort out';
+const plain = s => s.replace(/"usually"/g, 'the usual home').replace(/\b(\d\d):(\d\d)\b/g, (_, h, m) => hour(+h * 60 + +m));
 export function render(el, query) {
   let i = 0, worker = null, skipped = 0; if (query.get('here') && S.day !== null) { const d = S.day, k = list().findIndex(x => x.code === 'N301' && nightOf(d).claims.length && x.rules.every(r => nightOf(d).claims.some(c => c.rule === S.plan.model.rules[r].name))); if (k > 0) i = k; }
   function list() { return S.plan.diagnostics.filter(d => d.severity !== 'note'); }
@@ -29,7 +30,7 @@ export function render(el, query) {
       for (const b of $$('.choice', panel)) b.onclick = () => settle(applyEdits(S.source, d.fixes[+b.dataset.k].edits), `${at(m.homes[+b.dataset.k])} is the usual home now.`);
     } else {
       const promise = d.code === 'N501', trap = d.code === 'N401', line = S.source.slice(d.start, d.end).split('\n')[0], rule = m.rules.find(r => r.node.start <= d.start && Math.max(r.node.end, ...r.node.clauses.map(k => k.end)) >= d.end);
-      panel.innerHTML = `${head}<h1>${esc(d.message)}.</h1><p>${esc(d.notes[0] ?? '')}</p>${promise ? `<p>The plan promises: “${esc(line.replace(/^expect /, ''))}”.</p>` : ''}<div class="acts mid">${d.fixes.slice(0, 2).map((f, k) => `<button class="btn sun" data-f="${k}">${esc(trap ? f.title : f.title)}</button>`).join('')}${promise ? '<button class="btn sun" id="mend">Look for a small fix</button><button class="btn quiet" id="drop">Take the promise out</button>' : ''}${!promise && rule ? '<button class="btn quiet" id="fine">That is what we want</button>' : ''}</div><div class="mended" aria-live="polite"></div>${foot}`;
+      panel.innerHTML = `${head}<h1>${esc(plain(d.message))}.</h1><p>${esc(plain(d.notes[0] ?? ''))}</p>${promise ? `<p>The plan promises: “${esc(line.replace(/^expect /, ''))}”.</p>` : ''}<div class="acts mid">${d.fixes.slice(0, 2).map((f, k) => `<button class="btn sun" data-f="${k}">${esc(trap ? f.title : f.title)}</button>`).join('')}${promise ? '<button class="btn sun" id="mend">Look for a small fix</button><button class="btn quiet" id="drop">Take the promise out</button>' : ''}${!promise && rule ? '<button class="btn quiet" id="fine">That is what we want</button>' : ''}</div><div class="mended" aria-live="polite"></div>${foot}`;
       for (const b of $$('[data-f]', panel)) b.onclick = () => settle(applyEdits(S.source, d.fixes[+b.dataset.f].edits), 'Changed.');
       if ($('#fine', panel)) $('#fine', panel).onclick = () => { const end = Math.max(rule.node.end, ...rule.node.clauses.map(k => k.end)); settle(`${S.source.slice(0, end)}\n  because we agreed it${S.source.slice(end)}`, 'Kept, and marked as agreed.'); };
       if ($('#drop', panel)) $('#drop', panel).onclick = () => { const a = S.source.lastIndexOf('\n', d.start) + 1, b = S.source.indexOf('\n', d.end); settle(S.source.slice(0, a) + (b < 0 ? '' : S.source.slice(b + 1)), 'The promise is gone. Every night still has one home.'); };

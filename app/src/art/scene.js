@@ -14,14 +14,16 @@ function gouge(g, x, y, a, len, w, bend = 0) {
 const cuts = (g, colour, draw, alpha = 1) => { g.fillStyle = colour; g.globalAlpha = alpha; g.beginPath(); draw(); g.fill(); g.globalAlpha = 1; };
 const shape = (g, colour, pts) => { g.fillStyle = colour; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
 
+function ridgeOf(W, H, u) { const q = seeded(5), n = Math.max(6, Math.round(W / (105 * u) / 2) * 2), out = []; for (let i = 0; i <= n; i++) out.push([W * i / n, H * (.7 - (i % 2 ? .55 + .45 * q() : .4 * q()) * .36)]); return out; }
+
 /** Where everything stands. Pages use it to put names and buttons on the houses. */
-export function place(W, H, homes = 2, { low = .985 } = {}) {
+export function place(W, H, homes = 2, { low = .985, plain = false } = {}) {
   const u = Math.min(H / 400, W / 680), narrow = W < 620, xs = narrow ? [.19, .81] : [.15, .85], sp = narrow ? .3 : .235;
   const hump = (x, c) => Math.exp(-(Math.abs((x / W - c) / sp) ** 3)), hills = [x => H * (1.02 - .36 * hump(x, xs[0])), x => H * (1.02 - .4 * hump(x, xs[1]))];
   const at = xs.map((x, i) => ({ x: x * W, y: hills[i](x * W) + 4 * u, u: u * (narrow ? .92 : 1) }));
   const extra = [[.38, .735, .5], [.62, .725, .46], [.44, .7, .36], [.56, .7, .34]];
   for (let i = 2; i < homes; i++) { const [x, y, k] = extra[i - 2]; at.push({ x: x * W, y: y * H, u: u * k * 1.25 }); }
-  return { u, hills, at, front: x => H * low - 20 * u + 9 * u * Math.sin(x / (W * .12)) + 7 * u * Math.sin(x / (W * .045) + 2), sun: { x: W * (narrow ? .5 : .5), y: H * (narrow ? .3 : .27), r: 40 * u } };
+  return { u, hills, at, front: x => H * low - 20 * u + 9 * u * Math.sin(x / (W * .12)) + 7 * u * Math.sin(x / (W * .045) + 2), sun: plain ? { x: W * (narrow ? .8 : .13), y: H * (narrow ? .13 : .27), r: 34 * u } : { x: W * .5, y: H * (narrow ? .5 : .45), r: 48 * u }, ridge: ridgeOf(W, H, u) };
 }
 const HOUSES = [
   { w: 150, h: 128, win: [[-41, -40, 25, 25], [16, -40, 25, 25], [-11, -84, 22, 22]] },
@@ -32,7 +34,7 @@ export const houseOf = i => HOUSES[Math.min(i, 2)];
 
 /** Draw the whole picture. `month` is 0 to 11. */
 export function drawScene(g, W, H, { month = 0, dark = false, homes = 2, pens = PENS, plain = false, low } = {}) {
-  const day = INKS[month], k = dark ? toNight(day) : day, P = place(W, H, homes, { low }), { u } = P, r = seeded(41 + month * 7), snow = !!k.snow;
+  const day = INKS[month], k = dark ? toNight(day) : day, P = place(W, H, homes, { low, plain }), { u } = P, r = seeded(41 + month * 7), snow = !!k.snow;
   const some = (a, b) => a + (b - a) * r();
   g.fillStyle = k.sky; g.fillRect(0, 0, W, H);
   // The sky is cut in rings round the sun or the moon.
@@ -47,12 +49,11 @@ export function drawScene(g, W, H, { month = 0, dark = false, homes = 2, pens = 
   if (!dark) { g.fillStyle = k.sun; g.beginPath(); g.arc(S.x, S.y, S.r, 0, TAU); g.fill(); }
 
   // Far mountains.
-  const ridge = (base, amp, n, seed) => { const q = seeded(seed), out = []; for (let i = 0; i <= n; i++) out.push([W * i / n, H * (base - (i % 2 ? some2(q, .55, 1) : some2(q, 0, .4)) * amp)]); return out; }, some2 = (q, a, b) => a + (b - a) * q();
   const range = (pts, ink, cut, cap) => {
     shape(g, ink, [[-9, H], ...pts, [W + 9, H]]);
     cuts(g, cut, () => pts.forEach(([x, y], i) => { if (!(i % 2)) return; const [xr, yr] = pts[i + 1] ?? [W, H]; for (let t = .06; t < 1; t += 9 * u / Math.max(30, Math.hypot(xr - x, yr - y))) { const px = x + (xr - x) * t, py = y + (yr - y) * t, l = some(16, 56) * u * (1 - t * .5); gouge(g, px - l * .1, py + l * .5 + 4 * u, 1.25 + some(-.1, .1), l, some(1.2, 2.6) * u); } if (cap) for (let j = 0; j < 9; j++) gouge(g, x + some(-13, 13) * u, y + some(9, 34) * u, some(.9, 2.2), some(14, 30) * u, some(2, 4.4) * u); }));
   };
-  range(ridge(.7, .36, Math.max(6, Math.round(W / (105 * u))), 5), k.far, k.farCut, true);
+  range(P.ridge, k.far, k.farCut, true);
 
   // Middle hills with a tree line.
   const mid = x => H * (.69 - .055 * Math.sin(x / W * 7 + .6) - .03 * Math.sin(x / W * 17)), line = (f, from = -10, to = W + 10) => { const o = []; for (let x = from; x <= to; x += 12) o.push([x, f(x)]); return o; };
@@ -130,8 +131,9 @@ export function drawLight(g, { x, y, u }, i) {
 
 /** The moon as it stands on a given day, from the mean month of 29.53 days. */
 export const moonAge = day => { const a = (day + .75 - 10962.76) % 29.530588; return a < 0 ? a + 29.530588 : a; };
-export function drawMoon(g, x, y, r, day) {
+export function drawMoon(g, { sun: { x, y, r }, ridge }, day) {
   const p = moonAge(day) / 29.530588, wax = p < .5, k = Math.cos(p * TAU);
+  g.beginPath(); g.moveTo(-99, -99); ridge.forEach(([a, b]) => g.lineTo(a, b)); g.lineTo(ridge.at(-1)[0] + 99, -99); g.clip();   // the hills stay in front of it
   g.fillStyle = '#26337f'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   g.fillStyle = '#fff2c2'; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !wax); g.ellipse(x, y, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, wax ? k > 0 : k < 0); g.fill();
 }
