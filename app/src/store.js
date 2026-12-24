@@ -10,6 +10,7 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(`whosenigh
 const write = (k, v) => { try { localStorage.setItem(`whosenight.${k}`, JSON.stringify(v)); return true; } catch { return false; } };
 const str = v => (typeof v === 'string' ? v : null);
 export const store = {
+  get has() { return str(read('current', null)) !== null; }, get sunday() { return read('sunday', false) === true; }, set sunday(v) { write('sunday', v); }, get swaps() { const l = read('swaps', []); return Array.isArray(l) ? l.filter(x => x && typeof x.text === 'string') : []; }, addSwap(x) { write('swaps', [x, ...this.swaps].slice(0, 30)); },
   get current() { return str(read('current', null)) ?? example('start-here'); }, set current(v) { write('current', v); },
   get agreed() { return str(read('agreed', null)); }, set agreed(v) { write('agreed', v); },
   get plans() { const p = read('plans', []); return Array.isArray(p) ? p.filter(x => x && typeof x.source === 'string' && typeof x.name === 'string') : []; },

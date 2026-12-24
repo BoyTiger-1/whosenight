@@ -38,17 +38,17 @@ export function weave(el, { labels = true, gap = 2, years = null, onPick = null,
     if (t < 1 && before) for (let i = 0; i < before.nights.length; i++) { const k = before.first + i - data.first; if (k < 0 || k >= data.nights.length || (before.nights[i] === data.nights[k] && !before.clash[i] === !data.clash[k])) continue; const c = civil(before.first + i), late = (column(c.y, before.first + i) / 366) * .55, p = Math.min(1, Math.max(0, (t - late) / .45)), left = (1 - p) ** 3; if (left > 0) bar(k, k + 1, before.clash[i] ? TWO : colour(before, i), left); }
     for (let i = 0; i < data.nights.length; i++) if (data.clash[i]) {
       const y = civil(data.first + i).y - L.a; if (y >= L.rows) continue; const [x, yy, w, h] = place(data.first + i), grow = Math.min(1, t * 1.6);
-      if (data.clash[i] === 2) { g.fillStyle = '#08261b'; if (L.down) g.fillRect(x + w / 2 - 1, yy, 2, h); else g.fillRect(x, yy + h / 2 - 1, w, 2); continue; }
+      if (data.clash[i] === 2) { g.fillStyle = '#1b2233'; if (L.down) g.fillRect(x + w / 2 - 1, yy, 2, h); else g.fillRect(x, yy + h / 2 - 1, w, 2); continue; }
       g.fillStyle = TWO; if (L.down) g.fillRect(x - 1, yy - (slits - h) / 2, (w + 2) * grow, Math.max(h, slits)); else g.fillRect(x - Math.max(0, slits - w) / 2, yy - 1, Math.max(w, slits), (h + 2) * grow);
     }
     if (labels) {
-      g.fillStyle = getComputedStyle(el).color; g.font = '14px "Onest Variable", sans-serif'; g.textBaseline = 'middle';
+      g.fillStyle = getComputedStyle(el).color; g.font = '14px Grenze, serif'; g.textBaseline = 'middle';
       if (L.down) { const every = L.row < 34 ? 2 : 1; for (let k = 0; k < L.rows; k += every) g.fillText(L.row > 38 ? L.a + k : `’${String(L.a + k).slice(2)}`, L.x0 + k * L.row, 9); } else {
         const every = L.row < 16 ? 2 : 1; for (let k = 0; k < L.rows; k += every) g.fillText(L.a + k, 0, L.y0 + k * L.row + (L.row - gap) / 2 + 1);
         const step = (W - L.x0) / 12 < 30 ? 3 : 1; for (let m = 0; m < 12; m += step) g.fillText(SHORT_MONTHS[m], L.x0 + column(2028, dayOf(2028, m + 1, 1)) * L.day, 9);
       }
     }
-    if (picked !== null && civil(picked).y - L.a < L.rows) { const [x, y, w, h] = place(picked); g.strokeStyle = '#08261b'; g.lineWidth = 2; g.fillStyle = '#fff'; const pad = 4, X = x + w / 2, Y = y + h / 2, ww = Math.max(w, 5) + pad, hh = Math.max(h, 5) + pad; g.strokeRect(X - ww / 2, Y - hh / 2, ww, hh); g.strokeStyle = '#fff'; g.strokeRect(X - ww / 2 - 2, Y - hh / 2 - 2, ww + 4, hh + 4); }
+    if (picked !== null && civil(picked).y - L.a < L.rows) { const [x, y, w, h] = place(picked); g.strokeStyle = '#1b2233'; g.lineWidth = 2; g.fillStyle = '#fff'; const pad = 4, X = x + w / 2, Y = y + h / 2, ww = Math.max(w, 5) + pad, hh = Math.max(h, 5) + pad; g.strokeRect(X - ww / 2, Y - hh / 2, ww, hh); g.strokeStyle = '#fff'; g.strokeRect(X - ww / 2 - 2, Y - hh / 2 - 2, ww + 4, hh + 4); }
     if (t < 1) ask(); else before = null;
   }
   const ask = () => { frame ||= requestAnimationFrame(draw); };
@@ -65,7 +65,7 @@ const RULE_H = 34;
 /** Lanes: what each rule says around one night, strongest first, and the result on top. */
 export function lanes(plan, child, day, allStays, days = 15) {
   const { model } = plan, from = Math.max(model.from, (day - (days >> 1)) * DAY), to = Math.min(model.until, from + days * DAY), pc = t => `${(((Math.min(to, Math.max(from, t)) - from) / (to - from)) * 100).toFixed(3)}%`, wide = (a, b) => `${(((Math.min(to, b) - Math.max(from, a)) / (to - from)) * 100).toFixed(3)}%`;
-  const box = (a, b, h, title, faded) => `<i class="bar${faded ? ' lost' : ''}" style="left:${pc(a)};width:${wide(a, b)};${h >= 0 ? `background-color:${COLOURS[h]}` : h === -2 ? `background:${TWO}` : 'background:#08261b'}" title="${esc(title)}"></i>`;
+  const box = (a, b, h, title, faded) => `<i class="bar${faded ? ' lost' : ''}" style="left:${pc(a)};width:${wide(a, b)};${h >= 0 ? `background-color:${COLOURS[h]}` : h === -2 ? `background:${TWO}` : 'background:#1b2233'}" title="${esc(title)}"></i>`;
   const segs = plan.children[child].segments.filter(s => s.end > from && s.start < to), rows = [];
   rows.push(`<div class="lane sum"><b>Result</b><div>${segs.map(s => box(s.start, s.end, s.home, `${longMoment(s.start)} to ${longMoment(s.end)}: ${homeName(model, s.home)}`)).join('')}</div></div>`);
   const order = plan.order ?? model.rules; for (const r of order) {

@@ -48,7 +48,7 @@ The playground:
 cd app
 npm install
 npm run build
-npm run preview        # http://localhost:5117
+npm run preview        # http://localhost:5136
 ```
 
 More commands and the tests are in [RUN.md](RUN.md). The full language is in [docs/LANGUAGE.md](docs/LANGUAGE.md).

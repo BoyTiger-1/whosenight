@@ -22,7 +22,7 @@ npm run build
 npm run preview
 ```
 
-Open http://localhost:5117/
+Open http://localhost:5136/
 
 After `npm install` everything works offline. The build in `app/dist` uses relative paths, so any static host will do, in a sub-folder too. Opening `index.html` straight from disk does not work, because browsers block module scripts on `file://`.
 

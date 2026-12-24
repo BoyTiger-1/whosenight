@@ -1,6 +1,6 @@
 import { lex, STATEMENTS, CLAUSES, compile, WEEKDAYS, MONTHS } from '@night';
-export const COLOURS = ['#ee5f95', '#006e4d', '#3d8ce0', '#b06a00', '#7d55d6', '#5f7f1a'];
-export const TWO = '#ffe100';
+import { PENS, MARKER } from './art/inks.js';
+export const COLOURS = PENS, TWO = MARKER;
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];

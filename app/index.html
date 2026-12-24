@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whosenight: a language for shared custody schedules</title>
-<meta name="description" content="Write a custody schedule as a short, readable plan. The compiler checks every night until the child is grown and finds the ones with two homes, or none.">
-<link rel="icon" href="./icon.svg">
+<title>Whosenight, a shared-parenting calendar that checks every night</title>
+<meta name="description" content="Write your shared-parenting schedule on a wall calendar. Whosenight checks every night until your child is grown, and shows the ones with two homes or none before anyone signs.">
+<meta name="theme-color" content="#12283f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header id="top"></header>
+<div id="wire" aria-hidden="true"></div>
+<header id="tools"></header>
 <main id="main" tabindex="-1"></main>
-<footer id="foot"></footer>
-<noscript>Whosenight runs in your browser, so it needs JavaScript. The command line version is in the repository.</noscript>
+<nav id="tabs" aria-label="Pages of the calendar"></nav>
+<noscript>Whosenight needs JavaScript. The command line version in the repository works without a browser.</noscript>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
