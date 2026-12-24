@@ -37,7 +37,7 @@ export function home() {
 export const show = d => { const c = civil(d); S.y = c.y; S.m = c.m; S.day = d; };
 
 // ---- words ----
-export const hour = t => { const m = mod(t, DAY); return m === 720 ? 'noon' : m === 0 ? 'midnight' : `${((Math.floor(m / 60) + 11) % 12) + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${m < 720 ? 'am' : 'pm'}`; };
+export const hour = t => { const m = mod(t, DAY); return m === 720 ? 'noon' : m === 0 ? 'midnight' : `${((Math.floor(m / 60) + 11) % 12) + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''}\u00a0${m < 720 ? 'am' : 'pm'}`; };
 export const fullDay = d => { const c = civil(d); return `${WEEKDAYS[weekday(d)]} ${c.d} ${MONTHS[c.m - 1]}`; };
 export const shortDay = d => { const c = civil(d); return `${WEEKDAYS[weekday(d)].slice(0, 3)} ${c.d} ${SHORT_MONTHS[c.m - 1]}`; };
 export const kidNames = (p = S.plan) => { const c = p.model.children.map(x => x.name); return c.length < 2 ? c[0] : `${c.slice(0, -1).join(', ')} and ${c.at(-1)}`; };

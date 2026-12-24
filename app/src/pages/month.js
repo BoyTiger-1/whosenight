@@ -13,7 +13,9 @@ export function render(el) {
   el.innerHTML = '<section class="top" aria-label="Picture of the month"><div class="turner"><button class="arrow" id="prev" aria-label="Month before"></button><h1 id="mname" aria-live="polite"></h1><button class="arrow next" id="next" aria-label="Month after"></button></div></section><section class="strip" aria-label="This night"></section><section class="grid" aria-label="Nights of the month"></section>';
   const top = $('.top', el), strip = $('.strip', el), grid = $('.grid', el);
   const homes = () => S.plan.model.homes;
-  function build() { pic?.stop(); $('.art', top)?.remove(); $('.plates', top)?.remove(); pic = picture(top, { homes: homes().length }); plates = namePlates(top, homes(), h => `<span>${esc(at(h))}</span>`); shown = homes().join('\n'); }
+  // The moon stands over the year, where there is always clear sky. A phone has no room for it.
+  const moonAt = () => { const y = $('#mname span', el)?.getBoundingClientRect(), t = top.getBoundingClientRect(), r = y ? y.width * .24 : 0; return y && t.width > 620 ? { x: y.left - t.left + y.width / 2, y: y.top - t.top - r * .55, r } : null; };
+  function build() { pic?.stop(); $('.art', top)?.remove(); $('.plates', top)?.remove(); pic = picture(top, { homes: homes().length, moonAt }); plates = namePlates(top, homes(), h => `<span>${esc(at(h))}</span>`); shown = homes().join('\n'); }
   function draw(way = null) {
     const change = () => {
       if (homes().join('\n') !== shown) build(); inks(S.m - 1); const night = S.day !== null ? nightOf(S.day) : null;

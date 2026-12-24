@@ -19,11 +19,11 @@ function ridgeOf(W, H, u) { const q = seeded(5), n = Math.max(6, Math.round(W / 
 /** Where everything stands. Pages use it to put names and buttons on the houses. */
 export function place(W, H, homes = 2, { low = .985, plain = false } = {}) {
   const u = Math.min(H / 400, W / 680), narrow = W < 620, xs = narrow ? [.19, .81] : [.15, .85], sp = narrow ? .3 : .235;
-  const hump = (x, c) => Math.exp(-(Math.abs((x / W - c) / sp) ** 3)), hills = [x => H * (1.02 - .36 * hump(x, xs[0])), x => H * (1.02 - .4 * hump(x, xs[1]))];
+  const tall = narrow && H > W * 1.6, hump = (x, c) => Math.exp(-(Math.abs((x / W - c) / sp) ** 3)), hills = [x => H * (1.02 - (tall ? .25 : .36) * hump(x, xs[0])), x => H * (1.02 - (tall ? .27 : .4) * hump(x, xs[1]))];
   const at = xs.map((x, i) => ({ x: x * W, y: hills[i](x * W) + 4 * u, u: u * (narrow ? .92 : 1) }));
   const extra = [[.38, .735, .5], [.62, .725, .46], [.44, .7, .36], [.56, .7, .34]];
   for (let i = 2; i < homes; i++) { const [x, y, k] = extra[i - 2]; at.push({ x: x * W, y: y * H, u: u * k * 1.25 }); }
-  return { u, hills, at, front: x => H * low - 20 * u + 9 * u * Math.sin(x / (W * .12)) + 7 * u * Math.sin(x / (W * .045) + 2), sun: plain ? { x: W * (narrow ? .8 : .13), y: H * (narrow ? .13 : .27), r: 34 * u } : { x: W * .5, y: H * (narrow ? .5 : .45), r: 48 * u }, ridge: ridgeOf(W, H, u) };
+  return { u, hills, at, front: x => H * low - 20 * u + 9 * u * Math.sin(x / (W * .12)) + 7 * u * Math.sin(x / (W * .045) + 2), sun: plain ? { x: W * (narrow ? .89 : .13), y: H * (narrow ? .112 : .27), r: 34 * u } : { x: W * .5, y: H * (narrow ? .5 : .45), r: 48 * u }, ridge: ridgeOf(W, H, u) };
 }
 const HOUSES = [
   { w: 150, h: 128, win: [[-41, -40, 25, 25], [16, -40, 25, 25], [-11, -84, 22, 22]] },
@@ -45,7 +45,7 @@ export function drawScene(g, W, H, { month = 0, dark = false, homes = 2, pens = 
       while (a < end) { const len = some(22, 78) * u, x = S.x + Math.cos(a) * q, y = S.y + Math.sin(a) * q; if (y < H * .74 && x > -40 && x < W + 40 && r() < .3 + fade * .62) gouge(g, x, y, a + Math.PI / 2, len, some(1, 2.5) * u * (.5 + fade * .7), -len * len / (8 * q)); a += (len + some(3, 14) * u) / q; }
     }
   }, dark ? .8 : 1);
-  if (dark) cuts(g, '#fff3cf', () => { for (let i = 0; i < W * H / (5200 * u * u) && i < 260; i++) { const x = r() * W, y = r() * H * .55, s = some(1, 3.4) * u; if (Math.hypot(x - S.x, y - S.y) < S.r * 1.6) continue; gouge(g, x, y, 0, s * 3, s * .45); gouge(g, x, y, Math.PI / 2, s * 3, s * .45); } });
+  if (dark) cuts(g, '#fff3cf', () => { for (let i = 0; i < W * H / (5200 * u * u) && i < 260; i++) { const x = r() * W, y = r() * H * .55, s = some(1, 3.4) * u; if (Math.hypot(x - S.x, y - S.y) < S.r * 1.6 || plain && Math.abs(x - W / 2) < W * .3) continue; gouge(g, x, y, 0, s * 3, s * .45); gouge(g, x, y, Math.PI / 2, s * 3, s * .45); } });
   if (!dark) { g.fillStyle = k.sun; g.beginPath(); g.arc(S.x, S.y, S.r, 0, TAU); g.fill(); }
 
   // Far mountains.

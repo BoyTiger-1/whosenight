@@ -8,14 +8,14 @@ import { threads } from '../weave.js';
 export const title = 'Sort out';
 const plain = s => s.replace(/"usually"/g, 'the usual home').replace(/\b(\d\d):(\d\d)\b/g, (_, h, m) => hour(+h * 60 + +m));
 export function render(el, query) {
-  let i = 0, worker = null, skipped = 0; if (query.get('here') && S.day !== null) { const d = S.day, k = list().findIndex(x => x.code === 'N301' && nightOf(d).claims.length && x.rules.every(r => nightOf(d).claims.some(c => c.rule === S.plan.model.rules[r].name))); if (k > 0) i = k; }
+  let i = 0, worker = null, look = false; if (query.get('here') && S.day !== null) { const d = S.day, k = list().findIndex(x => x.code === 'N301' && nightOf(d).claims.length && x.rules.every(r => nightOf(d).claims.some(c => c.rule === S.plan.model.rules[r].name))); if (k > 0) i = k; }
   function list() { return S.plan.diagnostics.filter(d => d.severity !== 'note'); }
   el.innerHTML = '<section class="scene"></section>'; const scene = $('.scene', el), homes = S.plan.model.homes, pic = picture(scene, { homes: homes.length, plain: true, low: 1 }); namePlates(scene, homes, h => `<span>${esc(at(h))}</span>`);
   const panel = document.createElement('section'); panel.className = 'ask'; scene.append(panel); let was = S.source;
   const effect = source => { const p = compile(source), a = S.plan, bad = x => { const t = threads(x, S.child); return t.clash.reduce((k, c) => k + (c > 0), 0); }; if (!p.children) return ''; const fixed = bad(a) - bad(p), d = diff(a, p, S.child); return { fixed, moved: d?.changed ?? 0 }; };
   const settle = (source, msg) => { was = source; edit(source, msg); };
   function draw() {
-    const all = list(); if (!all.length || i >= all.length) { if (all.some(d => d.severity === 'error')) i = 0; else return finished(all); } const d = all[i], when = d.when ?? S.plan.model.from, day = Math.floor(when / DAY), c = civil(day), x = nightOf(day); inks(c.m - 1);
+    const all = list(); if (!all.some(d => d.severity === 'error') && (!all.length || !look)) return finished(all); if (i >= all.length) i = 0; const d = all[i], when = d.when ?? S.plan.model.from, day = Math.floor(when / DAY), c = civil(day), x = nightOf(day); inks(c.m - 1); el.classList.remove('dawn');
     const m = S.plan.model, two = d.code === 'N301', none = d.code === 'N302', lit = two ? d.rules.map(r => x.claims.find(k => k.rule === m.rules[r].name)?.home ?? -1).filter(h => h >= 0) : none ? [] : x.lit; pic.set(c.m - 1, { dark: true, lit: two && !lit.length ? [0, 1] : lit, date: day });
     const head = `<p class="when">${WEEKDAYS[weekday(day)]}</p><p class="bigdate">${c.d} ${MONTHS[c.m - 1]} <span>${c.y}</span></p>`, errors = all.filter(z => z.severity === 'error').length;
     const foot = `<div class="foot"><span>${errors ? `${i + 1} of ${all.length} to sort out` : 'Worth a look before you sign'}</span>${all.length > 1 ? '<button class="link" id="later">Skip to the next one</button>' : ''}${S.first || S.sample ? '<a class="link" href="#/start">Make our own calendar</a>' : ''}</div>`;
@@ -36,11 +36,12 @@ export function render(el, query) {
       if ($('#drop', panel)) $('#drop', panel).onclick = () => { const a = S.source.lastIndexOf('\n', d.start) + 1, b = S.source.indexOf('\n', d.end); settle(S.source.slice(0, a) + (b < 0 ? '' : S.source.slice(b + 1)), 'The promise is gone. Every night still has one home.'); };
       if ($('#mend', panel)) $('#mend', panel).onclick = () => { const out = $('.mended', panel), asked = S.source; out.textContent = 'Trying small changes…'; worker?.terminate(); worker = new Worker(new URL('../repair.worker.js', import.meta.url), { type: 'module' }); worker.onmessage = ({ data }) => { if (asked !== S.source) return; out.innerHTML = data.found.length ? data.found.slice(0, 3).map((f, k) => `<button class="choice" data-m="${k}"><b>${f.steps.map(esc).join(', then ')}</b><small>${n(f.moved)} night${f.moved === 1 ? '' : 's'} move</small></button>`).join('') : 'No small change is enough. Two promises may be asking for opposite things.'; for (const b of $$('[data-m]', out)) b.onclick = () => settle(data.found[+b.dataset.m].source, 'Changed.'); }; worker.postMessage(asked); };
     }
-    if ($('#later', panel)) $('#later', panel).onclick = () => { i = (i + 1) % all.length; skipped++; draw(); $('h1', panel).tabIndex = -1; $('h1', panel).focus({ preventScroll: true }); };
+    if ($('#later', panel)) $('#later', panel).onclick = () => { i = (i + 1) % all.length; if (!i) look = false; draw(); focus(); };
   }
-  function finished() {
+  const focus = () => { const h = $('h1', panel); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+  function finished(all) {
     const m = S.plan.model, last = civil(m.until / DAY); inks(4); el.classList.add('dawn'); pic.set(4, { dark: false, lit: [], date: null }); const T = S.plan.children[S.child].nights.length;
-    panel.innerHTML = `<h1 class="done">Every night has one home.</h1><p>All ${n(T)} nights checked, from ${longDate(m.from / DAY)} to ${longDate(m.until / DAY - 1)}. Nothing in the plan disagrees with itself.</p><div class="acts mid"><a class="btn big sun" href="#/take">Print it or put it on your phone</a><a class="btn big quiet" href="#/">Back to the month</a></div>${S.sample ? '<div class="foot"><a class="link" href="#/start">Now make our own calendar</a></div>' : ''}`; void last;
+    panel.innerHTML = `<h1 class="done">Every night has one home.</h1><p>All ${n(T)} nights checked, from ${longDate(m.from / DAY)} to ${longDate(m.until / DAY - 1)}. Nothing in the plan disagrees with itself.</p><div class="acts mid"><a class="btn big sun" href="#/take">Print it or put it on your phone</a><a class="btn big quiet" href="#/">Back to the month</a></div>${all.length ? `<div class="foot"><button class="link" id="look">${all.length === 1 ? 'One thing is' : `${all.length} things are`} worth a look before you sign</button></div>` : ''}${S.sample ? '<div class="foot"><a class="link" href="#/start">Now make our own calendar</a></div>' : ''}`; if ($('#look', panel)) $('#look', panel).onclick = () => { look = true; i = 0; draw(); focus(); }; void last;
   }
   const listen = () => { el.classList.remove('dawn'); if (!S.plan.children) return; if (S.source !== was) { was = S.source; i = 0; } i = Math.min(i, Math.max(0, list().length - 1)); draw(); const h = $('h1', panel); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   S.listeners.add(listen); draw(); void show; void removeRule; void changed; return () => { S.listeners.delete(listen); pic.stop(); worker?.terminate(); };
