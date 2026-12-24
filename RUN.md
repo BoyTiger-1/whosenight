@@ -13,7 +13,7 @@ node bin/whosenight.js check examples/start-here.night
 
 `npm link` in this folder makes the command available as `whosenight`.
 
-## Playground
+## The calendar
 
 ```
 cd app
@@ -29,14 +29,14 @@ After `npm install` everything works offline. The build in `app/dist` uses relat
 ## Tests
 
 ```
-npm test                       # in this folder, about 3 seconds
+npm test                       # in this folder, a few seconds
 npm run fuzz                   # random plans and damaged text
 node tests/fuzz.js 9 31        # nine seconds with seed 31
 node study/court-forms.js      # counts for the Court forms page
 node study/manual.js           # rewrites docs/LANGUAGE.md
 ```
 
-Browser tests use the built site and a Chromium binary, about 15 seconds:
+Browser tests use the built site and a Chromium binary, about 45 seconds:
 
 ```
 cd app

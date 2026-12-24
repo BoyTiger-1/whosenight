@@ -59,6 +59,7 @@ body.isback main {
 
 
   .cloth { flex: 1; min-height: 300px; position: relative; } .cloth canvas { position: absolute; inset: 0; display: block; touch-action: pan-y; }
+  .entry .code, .try .code { white-space: pre-wrap; }
   /* the board itself */
   background: #cbc7c0; padding-top: 104px;
   > * { position: relative; }

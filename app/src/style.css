@@ -143,3 +143,5 @@ dialog label { display: block; margin-bottom: 6px; } .finder .row input { flex: 
 .twelve figure { padding-bottom: 8px; } .twelve figcaption { padding-bottom: 5px; } .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; padding: 0 5px; } .dots i { height: 9px; background: var(--c, #0000); } .dots [data-h="o"] { --c: #e4e4e0; } .dots [data-h="x"] { --c: var(--marker); }
 @media (max-width: 860px) { .dots i { height: 6px; } }
 @media (max-width: 385px) { .subs a { font-size: 14.5px !important; padding: 6px 5px 7px !important; } }
+@media (max-width: 860px) { .badge { top: -10px; right: -2px; } .picks { gap: 1px; } .picks button { width: 48px; } }
+p { text-wrap: pretty; } .head p, .p-days > p, .p-days .head p { text-wrap: balance; }
