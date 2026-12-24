@@ -24,7 +24,7 @@ A template from a court or a lawyer, a paper calendar on the fridge, a shared ph
 | See if it is fair | Nights per year, handovers, longest time apart, who has Christmas when | **Years**: a cross-section of the whole childhood, one ring a year |
 | Live with it | Whose night is it, why, and what is written on that day | **Month**: the calendar, notes, and Find a night |
 | Bend it | Ask for a swap, offer nights back, and both end up with the same calendar | **Swap**: a card you send as a link. The answer comes back as a link |
-| Get it off the screen | Fridge, phone, paper for the mediator, the other home | **Print**: twelve pictures and months, four weeks, a phone file with reminders, an agreement with room to sign |
+| Get it off the screen | Fridge, phone, paper for the mediator, the other home | **Print**: twelve pictures and months, four weeks, every handover in a year, a phone file with reminders, an agreement with room to sign and a year-by-year count of nights |
 
 Everything is saved in the browser as it changes, and every change can be undone.
 

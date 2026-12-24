@@ -40,7 +40,7 @@ It gives the first date, says how often it happens and offers the lines that wou
 - **Big days.** A sheet of stickers. Pick one, say who has it, change it or peel it off.
 - **Years.** The whole childhood as the rings of a tree. Turn the hand to a day and see who has it every year. Nights, handovers and the longest time apart are below.
 - **Swap.** Ask for nights with a card you send as a link, and offer some back. The other home answers with a link, and both end up with the same calendar.
-- **Print.** A picture calendar for the wall, four weeks for the fridge, a phone file with handover reminders, and an agreement with room to sign.
+- **Print.** A picture calendar for the wall, four weeks for the fridge, a list of every handover in a year with the rule behind each one, a phone file with handover reminders, and an agreement with room to sign. The agreement ends with a table of nights in each home, year by year.
 - **Find a night.** "Christmas 2031", "24 Dec 2031" or "Easter 2029".
 
 Everything saves as you go, and Undo takes back any change. Who it is for and why: [docs/PRODUCT.md](docs/PRODUCT.md).

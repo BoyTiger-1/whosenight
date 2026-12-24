@@ -16,7 +16,7 @@ It opens as a calendar on a wall. December 2028, two houses in the snow, and bot
 
 You make your own by answering four questions, and the month fills in while you do. Then you put stickers on the big days and say who has each one. Whosenight goes through every minute until your child is grown and brings you the nights that don't work, one at a time: "Both homes, from 6 pm. Which one counts?" In our sample plan one answer settles all 77 of them, and the sun comes up over a calendar where every night has one home.
 
-After that it's a calendar you live with. Write on a day. Look up Christmas 2031. Turn a hand around a tree trunk, one ring for each year of the childhood, and see who has any day in every year. Ask for a swap with a card you send as a link, offer some nights back, and get the answer as a link too. Print twelve pictures for the wall, four weeks for the fridge or an agreement with room to sign, or put it on your phone with a reminder before each handover.
+After that it's a calendar you live with. Write on a day. Look up Christmas 2031. Turn a hand around a tree trunk, one ring for each year of the childhood, and see who has any day in every year. Ask for a swap with a card you send as a link, offer some nights back, and get the answer as a link too. Print twelve pictures for the wall, four weeks for the fridge, or every handover in a year with the time, the direction and the rule that causes it. The agreement has room to sign and ends with a table of nights in each home for every year. Or put it on your phone with a reminder before each handover.
 
 Turn the calendar over and there's the language that makes it work:
 
