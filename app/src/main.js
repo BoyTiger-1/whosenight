@@ -10,7 +10,7 @@ import { $, $$, calm, esc, pack, copy, say } from './util.js';
 import { S, sync, undo, canUndo, open, openLink, findDay, show, inPlan, firstDay, lastDay, home, setChild, today } from './state.js';
 import { store, EXAMPLES } from './store.js';
 import { compile, longDate } from '@night';
-import { INKS } from './art/inks.js';
+import { INKS } from './art/inks.js'; import { print } from './picture.js';
 
 const pages = {
   '': () => import('./pages/month.js'), start: () => import('./pages/start.js'), sort: () => import('./pages/sort.js'), days: () => import('./pages/days.js'), years: () => import('./pages/years.js'), swap: () => import('./pages/swap.js'), take: () => import('./pages/take.js'),
@@ -31,13 +31,16 @@ function shell(route) {
 }
 export const month = m => { const k = INKS[m], r = document.documentElement.style; r.setProperty('--month', k.paper); r.setProperty('--ink', k.ink); r.setProperty('--mid', k.mid); r.setProperty('--sky', k.sky); };
 
+/** On the back of a page the picture shows through the paper, the wrong way round. */
+function through() { const W = Math.max(360, main.clientWidth), c = document.createElement('canvas'), p = print(W, 420, { month: S.m - 1, homes: 2, dark: false }); c.className = 'through'; c.setAttribute('aria-hidden', 'true'); c.width = p.width; c.height = p.height; c.getContext('2d').drawImage(p, 0, 0); main.prepend(c); }
+
 async function go() {
   const id = ++turn, [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?'), name = Object.hasOwn(pages, path) ? path : null, q = new URLSearchParams(query); document.querySelector('dialog[open]')?.close();
   if (path === 'plans') { location.replace('#/'); return; }
   if (name !== null && !BACK.includes(name)) { sync(); if (name === '' && q.get('z')) { await openLink(q.get('z')); history.replaceState(null, '', '#/'); } if (!S.plan.children && name !== 'start') { say('One line of this plan cannot be read. It is marked on the back.'); location.hash = '#/plan'; return; } }
   let mod; try { mod = name === null ? { title: 'Not found', render(el) { el.innerHTML = '<div class="lost"><h1>This page was torn out.</h1><p>The address does not lead anywhere in this calendar.</p><a class="btn" href="#/">Back to the month</a></div>'; } } : await pages[name](); } catch { say('This page did not load. Check your connection and try again.'); return; } if (id !== turn) return;
   const from = ORDER.indexOf(here), to = ORDER.indexOf(name ?? ''), flip = BACK.includes(here) !== BACK.includes(name) ? 'over' : to >= from ? 'up' : 'down';
-  await turnPage(() => { leave?.(); leave = null; delete main.dataset.ready; main.innerHTML = ''; main.className = `p-${name || 'month'}`; if (S.plan?.children) month(S.m - 1); shell(name ?? ''); const r = mod.render(main, q); leave = typeof r === 'function' ? r : null; if (r?.then) r.then(f => { if (id === turn) leave = f; else f?.(); }); main.dataset.ready = name || (name === null ? 'lost' : 'month'); }, here === null || here === name ? null : flip);
+  await turnPage(() => { leave?.(); leave = null; delete main.dataset.ready; main.innerHTML = ''; main.className = `p-${name || 'month'}`; if (S.plan?.children) month(S.m - 1); shell(name ?? ''); const r = mod.render(main, q); leave = typeof r === 'function' ? r : null; if (r?.then) r.then(f => { if (id === turn) leave = f; else f?.(); }); if (BACK.includes(name)) through(); main.dataset.ready = name || (name === null ? 'lost' : 'month'); }, here === null || here === name ? null : flip);
   document.title = name ? `${mod.title}, Whosenight` : 'Whosenight, a shared-parenting calendar that checks every night'; if (here !== null) { scrollTo(0, 0); main.focus({ preventScroll: true }); } here = name;
 }
 /** A page of a wall calendar swings up over the wire. */

@@ -65,7 +65,7 @@ const RULE_H = 34;
 /** Lanes: what each rule says around one night, strongest first, and the result on top. */
 export function lanes(plan, child, day, allStays, days = 15) {
   const { model } = plan, from = Math.max(model.from, (day - (days >> 1)) * DAY), to = Math.min(model.until, from + days * DAY), pc = t => `${(((Math.min(to, Math.max(from, t)) - from) / (to - from)) * 100).toFixed(3)}%`, wide = (a, b) => `${(((Math.min(to, b) - Math.max(from, a)) / (to - from)) * 100).toFixed(3)}%`;
-  const box = (a, b, h, title, faded) => `<i class="bar${faded ? ' lost' : ''}" style="left:${pc(a)};width:${wide(a, b)};${h >= 0 ? `background-color:${COLOURS[h]}` : h === -2 ? `background:${TWO}` : 'background:#1b2233'}" title="${esc(title)}"></i>`;
+  const box = (a, b, h, title, faded) => `<i class="lbar${faded ? ' under' : ''}" style="left:${pc(a)};width:${wide(a, b)};${h >= 0 ? `background-color:${COLOURS[h]}` : h === -2 ? `background:${TWO}` : 'background:#1b2233'}" title="${esc(title)}"></i>`;
   const segs = plan.children[child].segments.filter(s => s.end > from && s.start < to), rows = [];
   rows.push(`<div class="lane sum"><b>Result</b><div>${segs.map(s => box(s.start, s.end, s.home, `${longMoment(s.start)} to ${longMoment(s.end)}: ${homeName(model, s.home)}`)).join('')}</div></div>`);
   const order = plan.order ?? model.rules; for (const r of order) {

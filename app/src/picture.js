@@ -5,7 +5,7 @@ import { INKS } from './art/inks.js';
 import { calm } from './util.js';
 
 const cache = new Map();
-function print(W, H, o) {
+export function print(W, H, o) {
   const dpr = Math.min(2, devicePixelRatio || 1), key = [W, H, dpr, o.month, o.dark, o.homes, o.plain, o.low].join(); let c = cache.get(key);
   if (!c) { c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); const g = c.getContext('2d'); g.scale(dpr, dpr); drawScene(g, W, H, o); cache.set(key, c); if (cache.size > 8) cache.delete(cache.keys().next().value); } return c;
 }
