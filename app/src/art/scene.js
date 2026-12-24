@@ -21,7 +21,7 @@ export function place(W, H, homes = 2, { low = .985, plain = false } = {}) {
   const u = Math.min(H / 400, W / 680), narrow = W < 620, xs = narrow ? [.19, .81] : [.15, .85], sp = narrow ? .3 : .235;
   const tall = narrow && H > W * 1.6, hump = (x, c) => Math.exp(-(Math.abs((x / W - c) / sp) ** 3)), hills = [x => H * (1.02 - (tall ? .25 : .36) * hump(x, xs[0])), x => H * (1.02 - (tall ? .27 : .4) * hump(x, xs[1]))];
   const at = xs.map((x, i) => ({ x: x * W, y: hills[i](x * W) + 4 * u, u: u * (narrow ? .92 : 1) }));
-  const extra = [[.38, .735, .5], [.62, .725, .46], [.44, .7, .36], [.56, .7, .34]];
+  const extra = [[narrow ? .46 : .38, narrow ? .69 : .735, .5], [.62, .725, .46], [.44, .7, .36], [.56, .7, .34]];
   for (let i = 2; i < homes; i++) { const [x, y, k] = extra[i - 2]; at.push({ x: x * W, y: y * H, u: u * k * 1.25 }); }
   return { u, hills, at, front: x => H * low - 20 * u + 9 * u * Math.sin(x / (W * .12)) + 7 * u * Math.sin(x / (W * .045) + 2), sun: plain ? { x: W * (narrow ? .89 : .13), y: H * (narrow ? .112 : .27), r: 34 * u } : { x: W * .5, y: H * (narrow ? .5 : .45), r: 48 * u }, ridge: ridgeOf(W, H, u) };
 }

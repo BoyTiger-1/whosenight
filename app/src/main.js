@@ -57,7 +57,7 @@ export function dialog(html, cls = '') {
 function finder() {
   const kids = S.plan.model.children, quick = ['Christmas 2027', 'Thanksgiving 2027', ...(kids[0].born !== null ? [`${kids[0].name}'s birthday`] : []), 'Halloween', 'today'];
   const d = dialog(`<h2>Whose night is it?</h2><form method="dialog"><label for="when">A date or a big day</label><div class="row"><input id="when" type="text" autocomplete="off" placeholder="Christmas 2031"><button class="btn">Look</button></div></form><p class="found" role="status"></p><div class="chips">${quick.map(x => `<button type="button">${esc(x)}</button>`).join('')}</div>`, 'finder');
-  const look = t => { const r = findDay(t), out = $('.found', d); if (!r) { out.textContent = 'That is not a date I know. Try 24 Dec 2031, Easter 2029 or Friday.'; return; } if (!inPlan(r.day)) { out.textContent = `${longDate(r.day)} is outside this calendar. It runs from ${longDate(firstDay())} to ${longDate(lastDay())}.`; return; } d.close(); show(r.day); if (here === '') pages['']().then(m => m.redraw()); else location.hash = '#/'; };
+  const look = t => { const r = findDay(t), out = $('.found', d); if (!r) { out.textContent = 'That is not a date I know. Try 24 Dec 2031, Easter 2029 or Friday.'; return; } if (!inPlan(r.day)) { out.textContent = `${longDate(r.day)} is outside this calendar. It runs from ${longDate(firstDay())} to ${longDate(lastDay())}.`; return; } d.close(); S.first = false; show(r.day); if (here === '') pages['']().then(m => m.redraw()); else location.hash = '#/'; };
   $('form', d).onsubmit = e => { e.preventDefault(); look($('#when', d).value); }; for (const b of $$('.chips button', d)) b.onclick = () => look(b.textContent); $('#when', d).focus();
 }
 function calendars() {
@@ -68,7 +68,7 @@ function calendars() {
     <h3>Look at a sample family</h3><ul class="list">${EXAMPLES.map(e => `<li><button data-ex="${e.id}">${esc(e.about)}</button></li>`).join('')}</ul>
     <label class="tick"><input type="checkbox" id="sun" ${store.sunday ? 'checked' : ''}> Start the week on Sunday</label><p class="small">Calendars stay in this browser. A link holds the whole calendar, names and birth dates too, so send it only to people who should read it.</p>`, 'cals');
   const reload = () => { d.close(); if (here === '') pages['']().then(m => m.redraw()); else go(); };
-  for (const b of $$('[data-kid]', d)) b.onclick = () => { setChild(+b.dataset.kid); reload(); }; for (const b of $$('[data-ex]', d)) b.onclick = () => { open(EXAMPLES.find(e => e.id === b.dataset.ex).source, { guest: true }); d.close(); if (here === '') reload(); else location.hash = '#/'; };
+  for (const b of $$('[data-kid]', d)) b.onclick = () => { setChild(+b.dataset.kid); reload(); }; for (const b of $$('[data-ex]', d)) b.onclick = () => { open(EXAMPLES.find(e => e.id === b.dataset.ex).source, { guest: 'sample' }); d.close(); if (here === '') reload(); else location.hash = '#/'; };
   for (const b of $$('[data-open]', d)) b.onclick = () => { const p = mine[+b.dataset.open]; open(p.source, { keep: !S.sample }); reload(); }; for (const b of $$('[data-drop]', d)) b.onclick = () => { store.drop(mine[+b.dataset.drop].name); b.closest('li').remove(); say('Deleted.'); };
   if ($('#keepit', d)) $('#keepit', d).onclick = () => { const name = `${now}, ${longDate(today()).slice(4)}`; say(store.keep(name, S.source) ? `Saved as “${name}”.` : 'This browser would not save it.'); d.close(); };
   $('#share', d).onclick = shareLink; $('#sun', d).onchange = e => { store.sunday = e.target.checked; reload(); };

@@ -70,4 +70,4 @@ body.isback main {
   .versus, .court.first, .book { padding-top: 6px; } .limits { padding-bottom: 60px; } .versus .cloth { margin-right: 0; } .versus h1 { text-align: left; } .versus, .book { padding-bottom: 60px; }
   .map, .lwork .cloth, .try .cloth { --paper: #fbfaf6; } .goal { font-weight: 700; } code, pre, .code, .cm-editor { font-family: var(--code); font-variant-ligatures: none; font-weight: 400; }
 }
-body.isback { #tools { flex-wrap: wrap; } .subs { display: flex; flex-wrap: wrap; gap: 4px 6px; } .subs a { color: #201f1b; font: 700 18px/1.2 var(--text); text-decoration: none; padding: 8px 14px 9px; border-radius: 20px; } .subs a:hover { background: #dedad0; } .subs a[aria-current] { background: #201f1b; color: #fff; } }
+body.isback { #tools { flex-wrap: wrap; } .subs { display: flex; flex-wrap: wrap; gap: 4px 6px; } .subs a { color: #201f1b; font: 700 18px/1.2 var(--text); text-decoration: none; padding: 8px 14px 9px; border-radius: 20px; background: #cbc7c0; } .subs a:hover { background: #dedad0; } .subs a[aria-current] { background: #201f1b; color: #fff; } }

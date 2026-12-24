@@ -11,7 +11,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.02; } h2 { font: 700 32px/1.05 v
 a { color: inherit; text-underline-offset: .16em; text-decoration-thickness: 1.5px; } button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; } button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid #1b4fb5; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-radius: 4px; } main:focus { outline: 0; box-shadow: none; }
 :is(h1, h2):focus-visible { outline: 0; box-shadow: none; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 40px; z-index: 99; background: #fff; padding: 10px; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; background: #fff; color: #1b2233; } .skip:focus { left: 12px; top: 40px; z-index: 99; background: #fff; padding: 10px; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hand0 { font-family: var(--handa); font-weight: 400; } .hand1 { font-family: var(--handb); font-weight: 400; }
 
 /* the calendar hangs from a wire; its other sheets show at the right edge */
@@ -70,7 +70,7 @@ dialog label { display: block; margin-bottom: 6px; } .finder .row input { flex: 
   :root { --tab: 0px; --pad: 12px; } body { font-size: 18px; padding-bottom: 62px; } main { box-shadow: none; min-height: calc(100svh - 62px); }
   #tabs { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 62px; flex-direction: row; gap: 3px; padding: 0 4px; background: color-mix(in srgb, var(--ink) 88%, #000); } #tabs a, #tabs a:hover, #tabs a[aria-current] { flex: 1 1 auto; width: auto; margin: 0; padding: 12px 2px 0; font-size: 15.5px; text-align: center; border-radius: 0 0 10px 10px; height: 47px; box-shadow: inset 0 7px 8px -7px #0006; white-space: nowrap; } #tabs a[aria-current] { height: 57px; padding-top: 19px; box-shadow: none; } #tabs .t-back { display: none; } .corner { display: block; } body.isback #tools { top: 30px; } body.isback .tag { max-width: none; } .subs { width: 100%; justify-content: space-between; gap: 0 !important; } .subs a { font-size: 15.5px !important; padding: 6px 7px 7px !important; white-space: nowrap; } .badge { top: 1px; right: 0; font-size: 14px; padding: 3px 6px 4px; min-width: 22px; }
   #tools { left: 8px; right: 8px; top: 32px; gap: 6px; } .tag { padding: 6px 12px 8px 22px; font-size: 16px; } .tag::before { left: 9px; width: 6px; height: 6px; margin-top: -3px; } .tag#which { max-width: 40vw; }
-  .p-month { height: calc(100svh - 62px); min-height: 600px; grid-template-rows: minmax(190px, 40fr) auto minmax(0, 60fr); } .turner { top: 25%; gap: 0; } #mname { font-size: clamp(46px, 15.5vw, 76px); min-width: 0; flex: 1; } .arrow { width: 44px; height: 44px; margin: 0 8px; } .arrow::before { left: 18px; top: 15px; width: 12px; height: 12px; border-width: 0 0 3.500px 3.500px; } .arrow.next::before { left: 12px; }
+  .p-month { height: calc(100svh - 62px); min-height: 600px; grid-template-rows: minmax(190px, 40fr) auto minmax(0, 60fr); } .turner { top: 70px; gap: 0; } #mname { font-size: clamp(40px, 12.4vw, 62px); min-width: 0; flex: 1; } .arrow { width: 44px; height: 44px; margin: 0 8px; } .arrow::before { left: 18px; top: 15px; width: 12px; height: 12px; border-width: 0 0 3.500px 3.500px; } .arrow.next::before { left: 12px; }
   .strip { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 10px; min-height: 0; } .strip h2 { font-size: 26px; } .strip h2.pen { font-size: 30px; } .strip .say { font-size: 17px; line-height: 1.25; } .strip .btn { font-size: 17px; padding: 7px 13px 9px; } .strip .btn.big { font-size: 19px; }
   .grid { padding-bottom: 8px; } .wd span { padding-left: 4px; font-size: 15px; } .wd i { display: none; } .d { padding: 2px 3px; } .d > b { font-size: 20px; min-width: 20px; left: 4px; top: 2px; } .d.now > b { min-width: 24px; height: 24px; line-height: 22px; margin-left: -1px; } .d .art { top: -5px; right: -2px; } .d .art .sticker { width: 29px; height: 29px; margin-left: -14px; } .d .note { left: 2px; right: 2px !important; top: auto; bottom: 1px; font-size: 14px; background: #fffc; padding: 1px 2px; } .bars { top: 24px; bottom: 2px; } .bar span { font-size: 15px; padding: 0 5px 1px; } .d.two::after, .d.none::after { top: 22px; }
   .plate { font-size: 18px; } .plate > span { padding: 3px 9px 4px; } #say { left: 50%; bottom: 74px; width: max-content; } dialog { padding: 22px 20px 24px; }
@@ -134,9 +134,12 @@ dialog label { display: block; margin-bottom: 6px; } .finder .row input { flex: 
   .ag { font-size: 12pt; line-height: 1.4; } .ag h2 { font: 760 32pt/1 var(--big); margin-bottom: 6mm; } .ag li { margin-bottom: 3mm; break-inside: avoid; } .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; margin-top: 18mm; } .signs p { border-top: 1pt solid; padding-top: 2mm; }
 }
 
-@media (min-width: 861px) and (max-width: 1320px) { .turner { gap: 0; } .turner .arrow { width: 42px; height: 42px; margin: 0 -6px; } .p-month #mname { font-size: clamp(60px, 7vw, 92px); } }
+@media (min-width: 861px) and (max-width: 1320px) { .turner { gap: 0; } .turner .arrow { width: 42px; height: 42px; } .p-month #mname { min-width: 0; padding: 0 16px; font-size: clamp(60px, 7vw, 92px); } }
 .ask p, .ask h1, .say, .hung p { text-wrap: balance; }
 @media (max-width: 860px) { .p-start .acts { position: sticky; bottom: 62px; z-index: 3; background: var(--page); padding: 10px 0 12px; margin-top: 4px; } .p-start .hung .acts { position: static; } }
 .p-start .fields + p, .p-start .bigs + p { margin-top: 12px; }
 .dawn .foot .link { background: #fff; border-radius: 20px; padding: 6px 18px 8px; }
 @media (max-width: 860px) { #mname span { display: block; line-height: 1; } }
+.twelve figure { padding-bottom: 8px; } .twelve figcaption { padding-bottom: 5px; } .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px 0; padding: 0 5px; } .dots i { height: 9px; background: var(--c, #0000); } .dots [data-h="o"] { --c: #e4e4e0; } .dots [data-h="x"] { --c: var(--marker); }
+@media (max-width: 860px) { .dots i { height: 6px; } }
+@media (max-width: 385px) { .subs a { font-size: 14.5px !important; padding: 6px 5px 7px !important; } }

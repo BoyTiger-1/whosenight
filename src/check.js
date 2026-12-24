@@ -150,7 +150,7 @@ function shortStops(model, children, out) {
   });
   for (const { s, p, q, c, n } of [...seen.values()].slice(0, 5)) {
     const r = model.rules[q.by >= 0 ? q.by : p.by]; if (!r) continue;
-    out.push(diag('N404', 'warning', `${c.name} is with ${model.homes[s.home]} for only ${span(s.end - s.start)} between ${ruleName(model, p.by)} and ${ruleName(model, q.by)}`, r.clause.when, { when: s.start, notes: [`First on ${longMoment(s.start)}, until ${clock(s.end)}${n > 1 ? `. It happens ${plural(n, 'time')}` : ''}.`, 'Line up the two times to avoid the extra trip.'] }));
+    out.push(diag('N404', r.because ? 'note' : 'warning', `${c.name} is with ${model.homes[s.home]} for only ${span(s.end - s.start)} between ${ruleName(model, p.by)} and ${ruleName(model, q.by)}`, r.clause.when, { when: s.start, notes: [`First on ${longMoment(s.start)}, until ${clock(s.end)}${n > 1 ? `. It happens ${plural(n, 'time')}` : ''}.`, 'Line up the two times to avoid the extra trip.'] }));
   }
 }
 
